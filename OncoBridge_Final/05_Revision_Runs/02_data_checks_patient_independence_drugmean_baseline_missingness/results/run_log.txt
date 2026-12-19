@@ -1,0 +1,269 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+==============================================================================
+  0. INPUT DISCOVERY
+==============================================================================
+/kaggle/input  (0 files)
+  /kaggle/input/datasets  (0 files)
+    /kaggle/input/datasets/proutkarshtiwari  (0 files)
+      /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data  (6 files)
+      /kaggle/input/datasets/proutkarshtiwari/smiles2-training-data  (22 files)
+      /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data-muationmrnacnvmethyl-idgene  (5 files)
+  /kaggle/input/notebooks  (0 files)
+    /kaggle/input/notebooks/proutkarshtiwari  (0 files)
+      /kaggle/input/notebooks/proutkarshtiwari/smiles-traininng-2-v1  (24 files)
+
+
+==============================================================================
+  C2 (a). PATIENT-LEVEL DEDUPLICATION AUDIT
+==============================================================================
+Labels file: /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data-muationmrnacnvmethyl-idgene/labels_final.parquet
+Shape: (7912, 1)  columns: ['_primary_disease']
+
+Example ids: ['TCGA-05-4384-01', 'TCGA-05-4390-01', 'TCGA-05-4396-01', 'TCGA-05-4405-01', 'TCGA-05-4410-01']
+Id length distribution: {15: 7912}
+
+  Samples in the final Stage 1 dataset : 7,912
+  Distinct 15-character sample ids     : 7,912
+  Distinct 12-character patient ids    : 7,912
+  Patients contributing >1 sample      : 0
+  Surplus rows if deduped at patient   : 0
+
+  Sample-type code breakdown:
+    01  primary solid tumour       7,551
+    06  metastatic                   361
+
+  No patient contributes more than one sample. Patient-level and
+  sample-level deduplication are therefore IDENTICAL on this cohort,
+  and no patient can appear in more than one split.
+
+Saved: c2_patient_id_audit.csv
+
+==============================================================================
+  C2 (b). DOES ANY PATIENT SPAN TWO SPLITS?
+==============================================================================
+Classes in the label file: 32
+Samples kept at min-class 10: 7,903
+Split sizes: train=5,532  val=1,185  test=1,186
+
+  Distinct patients per partition:
+    train   5,532
+    val     1,185
+    test    1,186
+
+  Pairwise patient overlap:
+    train  vs val    : 0 shared patients
+    train  vs test   : 0 shared patients
+    val    vs test   : 0 shared patients
+
+  VERDICT: NO patient spans two splits.
+
+==============================================================================
+  C2 (c). CELL-COLD SPLIT IDENTIFIERS
+==============================================================================
+train  split_cc_tr.parquet      6,993 pairs   (/kaggle/input/datasets/proutkarshtiwari/smiles2-training-data/split_cc_tr.parquet)
+val    split_cc_vl.parquet        833 pairs   (/kaggle/input/datasets/proutkarshtiwari/smiles2-training-data/split_cc_vl.parquet)
+test   split_cc_te.parquet      2,141 pairs   (/kaggle/input/datasets/proutkarshtiwari/smiles2-training-data/split_cc_te.parquet)
+
+Columns available: ['COSMIC_ID', 'DRUG_NAME', 'DATASET', 'ic50_value', 'AUC', 'Z_SCORE', 'ModelID', 'CellLineName', 'COSMICID', 'OncotreePrimaryDisease', 'OncotreeLineage', 'OncotreeSubtype', 'CCLEName', 'drug_idx']
+Using: cell id = ModelID | cosmic = COSMIC_ID | cancer type = OncotreePrimaryDisease
+
+Cell lines per partition:
+           cell_lines  pairs
+partition                   
+test               78   2141
+train             279   6993
+val                31    833
+
+Total distinct cell lines: 388  | total pairs: 9,967
+
+Partition overlap (must all be 0):
+  train  vs val    : 0
+  train  vs test   : 0
+  val    vs test   : 0
+
+  VERDICT: cell identity does NOT leak across the cell-cold split.
+
+Saved: c2_cellcold_split_identifiers.csv
+partition    ModelID  COSMIC_ID                                       cancer_type  n_pairs
+     test ACH-000007     907795                         Colorectal Adenocarcinoma       14
+     test ACH-000012    1240146                        Non-Small Cell Lung Cancer       20
+     test ACH-000045     908156                            Acute Myeloid Leukemia       44
+     test ACH-000048    1299070                          Ovarian Epithelial Tumor       29
+     test ACH-000060     925348                         Pancreatic Adenocarcinoma       13
+     test ACH-000074     907311                      Myeloproliferative Neoplasms       53
+     test ACH-000096     907299                                   Rhabdoid Cancer       46
+     test ACH-000098     906868                         Adult-Type Diffuse Glioma       29
+     test ACH-000120     906820                                     Neuroblastoma       42
+     test ACH-000129    1330964 Small Cell Neuroendocrine Carcinoma of the Cervix       15
+     test ACH-000168     908451                            Acute Myeloid Leukemia       37
+     test ACH-000174     906828                         Anaplastic Thyroid Cancer       32
+
+==============================================================================
+  C1. PER-DRUG METRICS AND NAIVE BASELINES
+==============================================================================
+
+----------------------------------------------------------------------
+  SPLIT: warm
+----------------------------------------------------------------------
+  train pairs   7,973 | test pairs     997
+  train drugs      74 | test drugs      74
+  train cells     388 | test cells     340
+
+  training global mean ln IC50 : -0.3533
+  spread of per-drug training means : sd = 2.2713 [-5.34, +4.21]
+  spread of per-cell training means : sd = 0.6855 [-2.17, +1.92]
+  (the wider of those two is what a pooled correlation mostly measures)
+
+  baseline        pooled PCC  pooled SCC     RMSE       R2  per-drug PCC  drugs
+  global_mean            nan         nan   2.6511  -0.0001     undefined      0
+  drug_mean           0.9325      0.8913   0.9583   0.8693     undefined      0
+  drug_only           0.9325      0.8913   0.9583   0.8693     undefined      0
+  cell_mean          -0.0390     -0.0078   2.7442  -0.0715        0.1593     60
+
+  Saved: c1_per_drug_drugmean_warm.csv  (60 drugs with n>=5)
+
+  NOTE: a drug-mean prediction is constant within each drug, so its
+  per-drug correlation is undefined. That is the whole point: a model
+  with no within-drug signal at all still reaches the pooled PCC below.
+
+----------------------------------------------------------------------
+  SPLIT: cell_cold
+----------------------------------------------------------------------
+  train pairs   6,993 | test pairs   2,141
+  train drugs      74 | test drugs      74
+  train cells     279 | test cells      78
+
+  training global mean ln IC50 : -0.3426
+  spread of per-drug training means : sd = 2.2591 [-5.24, +4.18]
+  spread of per-cell training means : sd = 0.5774 [-1.86, +1.18]
+  (the wider of those two is what a pooled correlation mostly measures)
+
+  baseline        pooled PCC  pooled SCC     RMSE       R2  per-drug PCC  drugs
+  global_mean            nan         nan   2.6336  -0.0000     undefined      0
+  drug_mean           0.9388      0.8860   0.9076   0.8812     undefined      0
+  drug_only           0.9388      0.8860   0.9076   0.8812     undefined      0
+  cell_mean              nan         nan   2.6336  -0.0000     undefined      0
+
+  Saved: c1_per_drug_drugmean_cell_cold.csv  (71 drugs with n>=5)
+
+  NOTE: a drug-mean prediction is constant within each drug, so its
+  per-drug correlation is undefined. That is the whole point: a model
+  with no within-drug signal at all still reaches the pooled PCC below.
+
+Saved: c1_baseline_summary.csv
+    split    baseline  pooled_PCC  pooled_SCC     RMSE      MAE            R2  macro_per_drug_PCC  n_drugs_with_defined_PCC  n_test_pairs
+     warm global_mean         NaN         NaN 2.651081 2.233824 -5.300366e-05                 NaN                         0           997
+     warm   drug_mean    0.932462    0.891282 0.958311 0.710211  8.693259e-01                 NaN                         0           997
+     warm   drug_only    0.932462    0.891282 0.958311 0.710211  8.693259e-01                 NaN                         0           997
+     warm   cell_mean   -0.038980   -0.007844 2.744204 2.277962 -7.154341e-02            0.159326                        60           997
+cell_cold global_mean         NaN         NaN 2.633554 2.208783 -1.763499e-07                 NaN                         0          2141
+cell_cold   drug_mean    0.938810    0.885990 0.907590 0.673008  8.812331e-01                 NaN                         0          2141
+cell_cold   drug_only    0.938810    0.885990 0.907590 0.673008  8.812331e-01                 NaN                         0          2141
+cell_cold   cell_mean         NaN         NaN 2.633554 2.208783 -1.763499e-07                 NaN                         0          2141
+
+==============================================================================
+  C1 (b). MODEL PER-DRUG METRICS FOUND IN ATTACHED OUTPUTS
+==============================================================================
+
+----------------------------------------------------------------------
+/kaggle/input/notebooks/proutkarshtiwari/smiles-traininng-2-v1/per_drug_metrics_warm.csv
+  shape (60, 6) | columns ['Unnamed: 0', 'pearson', 'spearman', 'auroc', 'n_samples', 'median_ic50']
+  Unnamed: 0  pearson  spearman    auroc  n_samples  median_ic50
+  VORINOSTAT 0.817974  0.791538 0.913580       18.0     1.149950
+  NAVITOCLAX 0.618151  0.723308 0.850000       20.0     1.685821
+  CYTARABINE 0.656525  0.750000 0.833333        7.0    -0.177060
+  GSK2110183 0.874009  0.821429 0.833333        7.0     1.438450
+MITOXANTRONE 0.648674  0.713106 0.827160       18.0    -0.945509
+     AZD7762 0.604027  0.531472 0.816327       28.0     0.020576
+  NVP-BEZ235 0.543522  0.690476 0.812500        8.0    -2.333999
+  IRINOTECAN 0.712184  0.783333 0.800000        9.0     0.678475
+   DOCETAXEL 0.396841  0.580677 0.784091       23.0    -5.284271
+   FORETINIB 0.603180  0.433498 0.766667       29.0     0.927755
+
+----------------------------------------------------------------------
+/kaggle/input/notebooks/proutkarshtiwari/smiles-traininng-2-v1/evaluation_summary_warm.csv
+  shape (1, 10) | columns ['split', 'tanimoto_applied', 'pearson', 'spearman', 'rmse', 'r2', 'avg_drug_pearson', 'avg_drug_spearman', 'avg_drug_auroc', 'n_drugs_evaluated']
+split  tanimoto_applied  pearson  spearman   rmse     r2  avg_drug_pearson  avg_drug_spearman  avg_drug_auroc  n_drugs_evaluated
+ warm             False   0.9423     0.911 0.9127 0.8815            0.2965             0.2713          0.6097                 60
+
+==============================================================================
+  C3. MISSINGNESS PER MODALITY, BEFORE IMPUTATION
+==============================================================================
+
+mRNA: /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/EBAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena
+     20,000 rows scanned | running NaN 1.785%
+  rows (genes/probes) 20,531 | columns (samples) 11,069
+  missing values 3,973,192 of 227,257,639  =  1.7483%
+  scan time 42s
+
+CNV: /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes
+     20,000 rows scanned | running NaN 0.000%
+  rows (genes/probes) 24,776 | columns (samples) 10,845
+  missing values 0 of 268,695,720  =  0.0000%
+  scan time 44s
+
+Mutation: /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/mc3.v0.2.8.PUBLIC.nonsilentGene.xena
+     20,000 rows scanned | running NaN 0.000%
+     40,000 rows scanned | running NaN 0.000%
+  rows (genes/probes) 40,543 | columns (samples) 9,104
+  missing values 0 of 369,103,472  =  0.0000%
+  scan time 33s
+
+Methylation (leading 20,000 probes): /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena
+      2,000 probes | running NaN 0.159%
+      4,000 probes | running NaN 0.165%
+      6,000 probes | running NaN 0.170%
+      8,000 probes | running NaN 0.147%
+     10,000 probes | running NaN 0.141%
+     12,000 probes | running NaN 0.141%
+     14,000 probes | running NaN 0.143%
+     16,000 probes | running NaN 0.141%
+     18,000 probes | running NaN 0.135%
+     20,000 probes | running NaN 0.134%
+  probes scanned 20,000 | columns (samples) 9,664
+  missing values 258,200 of 193,280,000  =  0.1336%
+  scan time 55s
+
+Saved: c3_missingness_summary.csv
+      modality  rows  cols  n_values  n_missing  missing_pct                       coverage
+          mRNA 20531 11069 227257639    3973192     1.748321                      full file
+           CNV 24776 10845 268695720          0     0.000000                      full file
+      Mutation 40543  9104 369103472          0     0.000000                      full file
+Methylation450 20000  9664 193280000     258200     0.133589 leading 20,000 probes of ~485k
+
+How to read this:
+  Only mRNA is mean-imputed on the full matrix, and only methylation is
+  row-median imputed. CNV missing values are set to 0 (diploid) and
+  mutation missing values to 0 (wildtype), which are constants and carry
+  no information from other samples, so neither can leak.
+
+==============================================================================
+  DONE
+==============================================================================
+Total runtime: 3.1 min
+
+Files written to /kaggle/working:
+  c1_baseline_summary.csv  (1,000 bytes)
+  c1_per_drug_drugmean_cell_cold.csv  (3,527 bytes)
+  c1_per_drug_drugmean_warm.csv  (2,673 bytes)
+  c2_cellcold_split_identifiers.csv  (20,227 bytes)
+  c2_patient_id_audit.csv  (207 bytes)
+  c3_missingness_summary.csv  (306 bytes)
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 47029 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 391175 bytes to __results__.html

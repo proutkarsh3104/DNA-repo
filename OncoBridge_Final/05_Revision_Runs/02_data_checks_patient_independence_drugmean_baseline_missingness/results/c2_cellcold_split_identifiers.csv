@@ -1,0 +1,389 @@
+partition,ModelID,COSMIC_ID,cancer_type,n_pairs
+test,ACH-000007,907795,Colorectal Adenocarcinoma,14
+test,ACH-000012,1240146,Non-Small Cell Lung Cancer,20
+test,ACH-000045,908156,Acute Myeloid Leukemia,44
+test,ACH-000048,1299070,Ovarian Epithelial Tumor,29
+test,ACH-000060,925348,Pancreatic Adenocarcinoma,13
+test,ACH-000074,907311,Myeloproliferative Neoplasms,53
+test,ACH-000096,907299,Rhabdoid Cancer,46
+test,ACH-000098,906868,Adult-Type Diffuse Glioma,29
+test,ACH-000120,906820,Neuroblastoma,42
+test,ACH-000129,1330964,Small Cell Neuroendocrine Carcinoma of the Cervix,15
+test,ACH-000168,908451,Acute Myeloid Leukemia,37
+test,ACH-000174,906828,Anaplastic Thyroid Cancer,32
+test,ACH-000191,906696,Anaplastic Thyroid Cancer,34
+test,ACH-000207,906837,Head and Neck Squamous Cell Carcinoma,42
+test,ACH-000211,906833,Embryonal Tumor,37
+test,ACH-000212,906826,Invasive Breast Carcinoma,20
+test,ACH-000249,1290769,Colorectal Adenocarcinoma,17
+test,ACH-000257,910937,Lung Neuroendocrine Tumor,24
+test,ACH-000265,753572,Pancreatic Adenocarcinoma,28
+test,ACH-000315,907274,Mature B-Cell Neoplasms,41
+test,ACH-000320,910546,Pancreatic Adenocarcinoma,30
+test,ACH-000330,906851,Invasive Breast Carcinoma,15
+test,ACH-000337,1240190,Non-Small Cell Lung Cancer,19
+test,ACH-000343,905944,Non-Small Cell Lung Cancer,10
+test,ACH-000348,910903,Melanoma,46
+test,ACH-000372,909251,T-Lymphoblastic Leukemia/Lymphoma,53
+test,ACH-000374,749710,Invasive Breast Carcinoma,11
+test,ACH-000381,909761,Colorectal Adenocarcinoma,16
+test,ACH-000420,909738,Hepatocellular Carcinoma,9
+test,ACH-000424,1240221,Ewing Sarcoma,38
+test,ACH-000457,910952,Renal Cell Carcinoma,35
+test,ACH-000469,909905,Adult-Type Diffuse Glioma,26
+test,ACH-000538,907073,Small Bowel Cancer,16
+test,ACH-000545,909780,Bladder Urothelial Carcinoma,30
+test,ACH-000572,906865,Melanoma,28
+test,ACH-000579,905977,Melanoma,10
+test,ACH-000605,946355,Esophageal Squamous Cell Carcinoma,11
+test,ACH-000620,1298151,Hepatocellular Carcinoma,12
+test,ACH-000621,925338,Invasive Breast Carcinoma,21
+test,ACH-000647,753621,Esophageal Squamous Cell Carcinoma,25
+test,ACH-000651,905962,Colorectal Adenocarcinoma,9
+test,ACH-000657,906804,Ovarian Epithelial Tumor,52
+test,ACH-000662,687780,Non-Small Cell Lung Cancer,22
+test,ACH-000670,713880,Lung Neuroendocrine Tumor,33
+test,ACH-000681,905949,Non-Small Cell Lung Cancer,30
+test,ACH-000684,1298168,Renal Cell Carcinoma,11
+test,ACH-000697,910935,Mature B-Cell Neoplasms,57
+test,ACH-000749,687985,Lung Neuroendocrine Tumor,34
+test,ACH-000759,908120,Invasive Breast Carcinoma,19
+test,ACH-000766,687799,Non-Small Cell Lung Cancer,33
+test,ACH-000800,688023,Lung Neuroendocrine Tumor,39
+test,ACH-000816,908483,Lung Neuroendocrine Tumor,35
+test,ACH-000817,905964,Mature B-Cell Neoplasms,45
+test,ACH-000819,1240168,Adult-Type Diffuse Glioma,22
+test,ACH-000841,724834,Non-Small Cell Lung Cancer,8
+test,ACH-000846,906863,Head and Neck Squamous Cell Carcinoma,27
+test,ACH-000858,753569,Non-Small Cell Lung Cancer,12
+test,ACH-000859,749709,Invasive Breast Carcinoma,19
+test,ACH-000880,906790,Esophagogastric Adenocarcinoma,38
+test,ACH-000905,687452,Bladder Urothelial Carcinoma,18
+test,ACH-000917,1503371,Esophageal Squamous Cell Carcinoma,24
+test,ACH-000919,1240155,Esophagogastric Adenocarcinoma,24
+test,ACH-000935,1240173,Colorectal Adenocarcinoma,35
+test,ACH-000940,910781,Endometrial Carcinoma,24
+test,ACH-000947,1480371,Ovarian Epithelial Tumor,9
+test,ACH-000948,910924,Esophagogastric Adenocarcinoma,31
+test,ACH-000960,909696,B-Cell Acute Lymphoblastic Leukemia,42
+test,ACH-000968,906814,Melanoma,26
+test,ACH-000976,907069,Intraductal Papillary Neoplasm of the Bile Duct,12
+test,ACH-000978,1240127,Endometrial Carcinoma,11
+test,ACH-001306,906795,Anaplastic Thyroid Cancer,21
+test,ACH-001333,687505,Cervical Squamous Cell Carcinoma,36
+test,ACH-001338,910941,Neuroblastoma,41
+test,ACH-001489,1322212,Non-Small Cell Lung Cancer,22
+test,ACH-001526,907072,Osteosarcoma,41
+test,ACH-001528,1240154,Well-Differentiated Thyroid Cancer,40
+test,ACH-001680,909777,Non-Hodgkin Lymphoma,51
+test,ACH-002142,909977,Osteosarcoma,10
+train,ACH-000001,905933,Ovarian Epithelial Tumor,15
+train,ACH-000008,910921,Melanoma,36
+train,ACH-000009,910700,Colorectal Adenocarcinoma,15
+train,ACH-000015,908471,Non-Small Cell Lung Cancer,24
+train,ACH-000019,905946,Invasive Breast Carcinoma,7
+train,ACH-000021,687802,Non-Small Cell Lung Cancer,12
+train,ACH-000024,909249,Mature B-Cell Neoplasms,46
+train,ACH-000030,753608,Non-Small Cell Lung Cancer,12
+train,ACH-000040,687588,Adult-Type Diffuse Glioma,20
+train,ACH-000042,1298475,Pancreatic Adenocarcinoma,18
+train,ACH-000046,905950,Renal Cell Carcinoma,28
+train,ACH-000050,724825,Mature B-Cell Neoplasms,54
+train,ACH-000052,684052,Ewing Sarcoma,44
+train,ACH-000054,907064,Fibrosarcoma,14
+train,ACH-000059,1247871,B-Cell Acute Lymphoblastic Leukemia,43
+train,ACH-000061,907056,Non-Hodgkin Lymphoma,10
+train,ACH-000070,906800,B-Cell Acute Lymphoblastic Leukemia,66
+train,ACH-000075,687590,Adult-Type Diffuse Glioma,15
+train,ACH-000082,1290807,Osteosarcoma,13
+train,ACH-000087,684072,Ewing Sarcoma,44
+train,ACH-000091,1480362,Ovarian Epithelial Tumor,8
+train,ACH-000092,908462,Pleural Mesothelioma,16
+train,ACH-000099,753620,Neuroblastoma,37
+train,ACH-000104,907789,T-Lymphoblastic Leukemia/Lymphoma,49
+train,ACH-000111,749711,Invasive Breast Carcinoma,12
+train,ACH-000113,910947,Acute Myeloid Leukemia,54
+train,ACH-000116,946360,Ovarian Epithelial Tumor,11
+train,ACH-000118,907285,Pancreatic Adenocarcinoma,14
+train,ACH-000137,687562,Adult-Type Diffuse Glioma,40
+train,ACH-000142,1290730,Bladder Urothelial Carcinoma,34
+train,ACH-000144,1240209,Esophagogastric Adenocarcinoma,20
+train,ACH-000145,909720,Leiomyosarcoma,23
+train,ACH-000147,905945,Invasive Breast Carcinoma,11
+train,ACH-000153,688058,Pleural Mesothelioma,10
+train,ACH-000183,924239,Mature B-Cell Neoplasms,41
+train,ACH-000187,687980,Lung Neuroendocrine Tumor,34
+train,ACH-000196,749713,Invasive Breast Carcinoma,9
+train,ACH-000198,906856,Acute Myeloid Leukemia,56
+train,ACH-000204,907791,Mature B-Cell Neoplasms,10
+train,ACH-000210,753539,Ewing Sarcoma,39
+train,ACH-000219,906793,Melanoma,24
+train,ACH-000221,1240217,Hepatocellular Carcinoma,23
+train,ACH-000226,1331040,Mature T and NK Neoplasms,54
+train,ACH-000227,907314,Neuroblastoma,17
+train,ACH-000231,907271,Adult-Type Diffuse Glioma,13
+train,ACH-000232,905983,Adult-Type Diffuse Glioma,20
+train,ACH-000238,910904,Head and Neck Squamous Cell Carcinoma,18
+train,ACH-000243,1290797,Pancreatic Adenocarcinoma,28
+train,ACH-000244,906839,Adult-Type Diffuse Glioma,14
+train,ACH-000247,1298358,Esophagogastric Adenocarcinoma,14
+train,ACH-000248,910704,Invasive Breast Carcinoma,23
+train,ACH-000250,1298169,Renal Cell Carcinoma,20
+train,ACH-000258,906844,Invasive Breast Carcinoma,40
+train,ACH-000259,753618,Neuroblastoma,47
+train,ACH-000260,724828,Neuroblastoma,17
+train,ACH-000263,907275,Acute Myeloid Leukemia,21
+train,ACH-000264,724859,Non-Small Cell Lung Cancer,23
+train,ACH-000270,1298136,Pancreatic Adenocarcinoma,9
+train,ACH-000273,905984,Diffuse Glioma,32
+train,ACH-000276,749717,Invasive Breast Carcinoma,12
+train,ACH-000281,1298218,Pancreatic Adenocarcinoma,10
+train,ACH-000288,905951,Invasive Breast Carcinoma,13
+train,ACH-000290,688013,Lung Neuroendocrine Tumor,42
+train,ACH-000292,1240192,SMARCA4-deficient undifferentiated tumor,19
+train,ACH-000293,924187,Endometrial Carcinoma,8
+train,ACH-000295,906855,Myeloproliferative Neoplasms,45
+train,ACH-000301,907783,Myeloproliferative Neoplasms,51
+train,ACH-000304,909784,Melanoma,13
+train,ACH-000311,722046,Non-Small Cell Lung Cancer,51
+train,ACH-000319,908150,Pleural Mesothelioma,14
+train,ACH-000322,907067,Melanoma,34
+train,ACH-000323,687561,Adult-Type Diffuse Glioma,32
+train,ACH-000326,1327771,Myeloproliferative Neoplasms,37
+train,ACH-000332,909904,Pancreatic Adenocarcinoma,7
+train,ACH-000334,906832,Mature B-Cell Neoplasms,42
+train,ACH-000335,908152,Pleural Mesothelioma,15
+train,ACH-000336,1290455,Acute Myeloid Leukemia,49
+train,ACH-000338,905965,Mature T and NK Neoplasms,51
+train,ACH-000341,688087,Neuroblastoma,15
+train,ACH-000349,1303900,Breast Ductal Carcinoma In Situ,17
+train,ACH-000351,908138,Esophagogastric Adenocarcinoma,20
+train,ACH-000352,1290905,Invasive Breast Carcinoma,9
+train,ACH-000354,753624,Pancreatic Adenocarcinoma,13
+train,ACH-000355,688031,Lung Neuroendocrine Tumor,40
+train,ACH-000356,925340,Esophagogastric Adenocarcinoma,27
+train,ACH-000358,688027,Lung Neuroendocrine Tumor,24
+train,ACH-000359,908131,Osteosarcoma,29
+train,ACH-000361,909719,Hepatocellular Carcinoma,16
+train,ACH-000362,1330947,Acute Myeloid Leukemia,66
+train,ACH-000363,753612,Mature B-Cell Neoplasms,25
+train,ACH-000364,909776,Osteosarcoma,10
+train,ACH-000373,909722,Acute Myeloid Leukemia,24
+train,ACH-000383,910549,Esophagogastric Adenocarcinoma,28
+train,ACH-000389,907042,Adult-Type Diffuse Glioma,37
+train,ACH-000391,908134,Ewing Sarcoma,13
+train,ACH-000395,908443,Non-Small Cell Lung Cancer,18
+train,ACH-000400,909718,Colorectal Adenocarcinoma,38
+train,ACH-000403,908457,Colorectal Adenocarcinoma,17
+train,ACH-000408,735784,Esophageal Squamous Cell Carcinoma,11
+train,ACH-000410,909707,Osteosarcoma,19
+train,ACH-000421,909755,Colorectal Adenocarcinoma,10
+train,ACH-000427,908461,Esophagogastric Adenocarcinoma,23
+train,ACH-000429,910920,Renal Cell Carcinoma,21
+train,ACH-000431,688006,Lung Neuroendocrine Tumor,20
+train,ACH-000437,909745,Adult-Type Diffuse Glioma,20
+train,ACH-000438,724863,Non-Small Cell Lung Cancer,30
+train,ACH-000439,1330942,Acute Myeloid Leukemia,19
+train,ACH-000440,910703,Mature B-Cell Neoplasms,31
+train,ACH-000441,909713,Melanoma,23
+train,ACH-000447,687816,Non-Small Cell Lung Cancer,9
+train,ACH-000448,908473,Non-Small Cell Lung Cancer,10
+train,ACH-000452,753623,Esophageal Squamous Cell Carcinoma,21
+train,ACH-000456,924104,Poorly Differentiated Thyroid Cancer,30
+train,ACH-000464,910943,Adult-Type Diffuse Glioma,16
+train,ACH-000470,909748,Colorectal Adenocarcinoma,13
+train,ACH-000473,909704,Bladder Urothelial Carcinoma,27
+train,ACH-000475,1298146,Hepatocellular Carcinoma,10
+train,ACH-000478,909736,Hepatocellular Carcinoma,17
+train,ACH-000480,907071,Hepatocellular Carcinoma,10
+train,ACH-000481,687815,Non-Small Cell Lung Cancer,28
+train,ACH-000483,1240216,Hepatocellular Carcinoma,10
+train,ACH-000486,907312,Bladder Urothelial Carcinoma,38
+train,ACH-000493,909737,Hepatocellular Carcinoma,23
+train,ACH-000496,724868,Non-Small Cell Lung Cancer,37
+train,ACH-000508,906808,Lung Neuroendocrine Tumor,10
+train,ACH-000510,724831,Non-Small Cell Lung Cancer,15
+train,ACH-000514,687997,Lung Neuroendocrine Tumor,10
+train,ACH-000516,1290765,Chondrosarcoma,19
+train,ACH-000522,724838,Bladder Urothelial Carcinoma,15
+train,ACH-000527,1240198,Ovarian Epithelial Tumor,18
+train,ACH-000530,687983,SMARCA4-deficient undifferentiated tumor,21
+train,ACH-000535,906693,Pancreatic Adenocarcinoma,15
+train,ACH-000536,906801,Invasive Breast Carcinoma,12
+train,ACH-000544,1298359,Esophageal Squamous Cell Carcinoma,21
+train,ACH-000547,907065,Bladder Urothelial Carcinoma,13
+train,ACH-000552,905939,Colorectal Adenocarcinoma,20
+train,ACH-000568,910910,Invasive Breast Carcinoma,10
+train,ACH-000581,908446,Esophagogastric Adenocarcinoma,29
+train,ACH-000585,753556,Non-Small Cell Lung Cancer,34
+train,ACH-000587,924244,Non-Small Cell Lung Cancer,24
+train,ACH-000596,946361,Non-Small Cell Lung Cancer,17
+train,ACH-000599,1298526,Pancreatic Adenocarcinoma,9
+train,ACH-000601,724870,Pancreatic Adenocarcinoma,25
+train,ACH-000607,1240166,Rhabdoid Cancer,47
+train,ACH-000616,1240151,Esophagogastric Adenocarcinoma,18
+train,ACH-000624,907047,Breast Ductal Carcinoma In Situ,29
+train,ACH-000627,753586,Non-Small Cell Lung Cancer,21
+train,ACH-000628,908459,Non-Small Cell Lung Cancer,16
+train,ACH-000633,1290806,Esophagogastric Adenocarcinoma,12
+train,ACH-000639,1240189,Lung Neuroendocrine Tumor,36
+train,ACH-000643,1290922,Invasive Breast Carcinoma,23
+train,ACH-000644,687448,Melanoma,10
+train,ACH-000649,905947,Renal Cell Carcinoma,33
+train,ACH-000654,909262,Non-Hodgkin Lymphoma,42
+train,ACH-000655,905986,Adult-Type Diffuse Glioma,16
+train,ACH-000663,1298365,Ovarian Epithelial Tumor,15
+train,ACH-000665,909728,Non-Small Cell Lung Cancer,9
+train,ACH-000667,1240145,Non-Small Cell Lung Cancer,32
+train,ACH-000668,907048,Invasive Breast Carcinoma,16
+train,ACH-000669,724879,Non-Small Cell Lung Cancer,11
+train,ACH-000678,924250,Esophagogastric Adenocarcinoma,9
+train,ACH-000679,910079,Esophageal Squamous Cell Carcinoma,20
+train,ACH-000680,909757,Colorectal Adenocarcinoma,17
+train,ACH-000691,749715,Invasive Breast Carcinoma,33
+train,ACH-000693,907318,Esophageal Squamous Cell Carcinoma,34
+train,ACH-000694,946353,Esophageal Squamous Cell Carcinoma,19
+train,ACH-000696,905991,Ovarian Epithelial Tumor,32
+train,ACH-000698,907295,Lung Neuroendocrine Tumor,13
+train,ACH-000699,749712,Invasive Breast Carcinoma,13
+train,ACH-000703,753551,Lung Neuroendocrine Tumor,10
+train,ACH-000704,910548,Ovarian Epithelial Tumor,12
+train,ACH-000711,1298157,Invasive Breast Carcinoma,18
+train,ACH-000719,909699,Ovarian Epithelial Tumor,12
+train,ACH-000720,687459,Bladder Urothelial Carcinoma,17
+train,ACH-000724,907066,Bladder Urothelial Carcinoma,7
+train,ACH-000729,688010,Lung Neuroendocrine Tumor,20
+train,ACH-000730,905956,Melanoma,10
+train,ACH-000738,687568,Adult-Type Diffuse Glioma,19
+train,ACH-000740,906794,Head and Neck Squamous Cell Carcinoma,16
+train,ACH-000747,908474,Non-Small Cell Lung Cancer,24
+train,ACH-000750,905974,Melanoma,41
+train,ACH-000754,907322,Hodgkin Lymphoma,38
+train,ACH-000756,906871,Diffuse Glioma,31
+train,ACH-000763,1659818,Mature B-Cell Neoplasms,47
+train,ACH-000767,688025,Lung Neuroendocrine Tumor,35
+train,ACH-000768,905960,Invasive Breast Carcinoma,23
+train,ACH-000769,687787,Non-Small Cell Lung Cancer,24
+train,ACH-000770,909253,Acute Myeloid Leukemia,28
+train,ACH-000776,909248,Embryonal Tumor,21
+train,ACH-000778,907061,Head and Neck Squamous Cell Carcinoma,31
+train,ACH-000781,1240187,Non-Small Cell Lung Cancer,25
+train,ACH-000783,946382,Invasive Breast Carcinoma,15
+train,ACH-000788,906792,Melanoma,39
+train,ACH-000790,724872,Lung Neuroendocrine Tumor,24
+train,ACH-000792,910698,Renal Cell Carcinoma,40
+train,ACH-000802,910926,Bladder Urothelial Carcinoma,43
+train,ACH-000803,910692,Lung Neuroendocrine Tumor,18
+train,ACH-000804,949179,Neuroblastoma,15
+train,ACH-000805,906818,Melanoma,18
+train,ACH-000809,753574,Esophageal Squamous Cell Carcinoma,17
+train,ACH-000822,909725,Melanoma,14
+train,ACH-000827,1299081,Melanoma,33
+train,ACH-000835,906999,Undifferentiated Pleomorphic Sarcoma/Malignant Fibrous Histiocytoma/High-Grade Spindle Cell Sarcoma,19
+train,ACH-000838,1295741,Mature B-Cell Neoplasms,56
+train,ACH-000847,907055,Esophagogastric Adenocarcinoma,38
+train,ACH-000848,1240160,Hepatocellular Carcinoma,9
+train,ACH-000849,908123,Invasive Breast Carcinoma,31
+train,ACH-000852,1298347,Non-Small Cell Lung Cancer,8
+train,ACH-000853,687829,Non-Small Cell Lung Cancer,8
+train,ACH-000855,907317,Esophageal Squamous Cell Carcinoma,22
+train,ACH-000856,910927,Invasive Breast Carcinoma,39
+train,ACH-000857,910852,Invasive Breast Carcinoma,19
+train,ACH-000861,905972,Non-Small Cell Lung Cancer,12
+train,ACH-000865,907320,Esophageal Squamous Cell Carcinoma,20
+train,ACH-000874,909703,B-Cell Acute Lymphoblastic Leukemia,44
+train,ACH-000878,1240143,Non-Small Cell Lung Cancer,17
+train,ACH-000879,908130,Endometrial Carcinoma,7
+train,ACH-000883,909750,Adult-Type Diffuse Glioma,25
+train,ACH-000894,1240183,Non-Small Cell Lung Cancer,9
+train,ACH-000900,905942,Non-Small Cell Lung Cancer,20
+train,ACH-000903,906864,Well-Differentiated Thyroid Cancer,21
+train,ACH-000906,1240128,Ovarian Epithelial Tumor,28
+train,ACH-000910,908122,Invasive Breast Carcinoma,26
+train,ACH-000911,908455,Esophagogastric Adenocarcinoma,27
+train,ACH-000913,907000,Uterine Sarcoma/Mesenchymal,43
+train,ACH-000932,908444,Esophagogastric Adenocarcinoma,26
+train,ACH-000934,908121,Invasive Breast Carcinoma,21
+train,ACH-000937,909260,T-Lymphoblastic Leukemia/Lymphoma,45
+train,ACH-000938,908158,B-Cell Acute Lymphoblastic Leukemia,63
+train,ACH-000939,909732,Uterine Sarcoma/Mesenchymal,25
+train,ACH-000943,909698,Colorectal Adenocarcinoma,29
+train,ACH-000944,908159,Mature B-Cell Neoplasms,56
+train,ACH-000945,722066,Non-Small Cell Lung Cancer,11
+train,ACH-000950,907790,Colorectal Adenocarcinoma,34
+train,ACH-000953,909743,T-Lymphoblastic Leukemia/Lymphoma,42
+train,ACH-000955,1660034,Colorectal Adenocarcinoma,17
+train,ACH-000956,924100,Prostate Adenocarcinoma,18
+train,ACH-000957,998189,Colorectal Adenocarcinoma,15
+train,ACH-000963,1240123,Colorectal Adenocarcinoma,30
+train,ACH-000965,930082,Endometrial Carcinoma,34
+train,ACH-000966,905968,Ovarian Epithelial Tumor,39
+train,ACH-000969,905989,Colorectal Adenocarcinoma,40
+train,ACH-000971,905936,Colorectal Adenocarcinoma,38
+train,ACH-000973,906798,Urethral Cancer,24
+train,ACH-000974,909735,Endometrial Carcinoma,24
+train,ACH-000979,905935,Prostate Adenocarcinoma,12
+train,ACH-000981,1297446,T-Lymphoblastic Leukemia/Lymphoma,45
+train,ACH-000985,907794,Colorectal Adenocarcinoma,29
+train,ACH-000988,1240174,Endometrial Carcinoma,26
+train,ACH-000995,998184,T-Lymphoblastic Leukemia/Lymphoma,50
+train,ACH-000997,905937,Colorectal Adenocarcinoma,23
+train,ACH-001106,1330933,B-Cell Acute Lymphoblastic Leukemia,56
+train,ACH-001151,905969,Ovarian Epithelial Tumor,16
+train,ACH-001190,905955,Melanoma,20
+train,ACH-001193,909731,Ewing Sarcoma,43
+train,ACH-001227,1299052,Head and Neck Squamous Cell Carcinoma,11
+train,ACH-001274,909759,Synovial Sarcoma,42
+train,ACH-001307,924102,Anaplastic Thyroid Cancer,21
+train,ACH-001334,687506,Cervical Squamous Cell Carcinoma,22
+train,ACH-001336,906824,Cervical Squamous Cell Carcinoma,24
+train,ACH-001344,906872,Neuroblastoma,15
+train,ACH-001350,924151,Anaplastic Thyroid Cancer,24
+train,ACH-001401,909744,Adrenocortical Carcinoma,39
+train,ACH-001519,907290,Chondrosarcoma,6
+train,ACH-001578,908441,Non-Seminomatous Germ Cell Tumor,22
+train,ACH-001591,688001,Lung Neuroendocrine Tumor,49
+train,ACH-001641,1299050,Head and Neck Squamous Cell Carcinoma,14
+train,ACH-001642,910930,Non-Hodgkin Lymphoma,50
+train,ACH-001674,910780,Neuroblastoma,33
+train,ACH-001702,688121,Epithelioid Sarcoma,21
+train,ACH-001703,1331048,Mature B-Cell Neoplasms,50
+train,ACH-001709,909785,Mature B-Cell Neoplasms,62
+train,ACH-001711,683667,Embryonal Tumor,31
+train,ACH-001715,906827,Osteosarcoma,29
+train,ACH-002170,1298349,Lung Neuroendocrine Tumor,9
+train,ACH-002178,910849,Osteosarcoma,27
+train,ACH-002214,910919,Mature B-Cell Neoplasms,56
+train,ACH-002290,908448,Acute Myeloid Leukemia,31
+train,ACH-002291,908454,Non-Seminomatous Germ Cell Tumor,30
+val,ACH-000004,907053,Acute Myeloid Leukemia,21
+val,ACH-000023,1240201,Pancreatic Adenocarcinoma,22
+val,ACH-000053,907273,Mature T and NK Neoplasms,43
+val,ACH-000101,907277,T-Lymphoblastic Leukemia/Lymphoma,60
+val,ACH-000148,905957,Invasive Breast Carcinoma,31
+val,ACH-000169,909264,Rhabdomyosarcoma,20
+val,ACH-000192,908129,Endometrial Carcinoma,13
+val,ACH-000201,910784,Rhabdoid Cancer,18
+val,ACH-000233,906836,Mature T and NK Neoplasms,61
+val,ACH-000291,1240197,Ovarian Epithelial Tumor,7
+val,ACH-000366,688086,Neuroblastoma,33
+val,ACH-000375,907298,Rhabdoid Cancer,30
+val,ACH-000411,910922,Renal Cell Carcinoma,23
+val,ACH-000476,1240158,Hepatocellular Carcinoma,21
+val,ACH-000551,905940,Myeloproliferative Neoplasms,26
+val,ACH-000586,1330972,Lung Neuroendocrine Tumor,42
+val,ACH-000595,1240169,Adult-Type Diffuse Glioma,9
+val,ACH-000637,753575,Esophageal Squamous Cell Carcinoma,11
+val,ACH-000653,1327766,Mature B-Cell Neoplasms,39
+val,ACH-000748,909717,Osteosarcoma,22
+val,ACH-000793,907276,Esophagogastric Adenocarcinoma,10
+val,ACH-000832,910916,Head and Neck Squamous Cell Carcinoma,34
+val,ACH-000843,1240142,Non-Small Cell Lung Cancer,36
+val,ACH-000866,687995,Lung Neuroendocrine Tumor,31
+val,ACH-000882,907169,Melanoma,25
+val,ACH-000896,906797,Bladder Urothelial Carcinoma,22
+val,ACH-000930,907046,Invasive Breast Carcinoma,17
+val,ACH-000958,909751,Colorectal Adenocarcinoma,28
+val,ACH-000977,907788,Prostate Adenocarcinoma,30
+val,ACH-000983,1330931,Myeloproliferative Neoplasms,40
+val,ACH-000986,907289,Colorectal Adenocarcinoma,8

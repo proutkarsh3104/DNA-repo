@@ -1,0 +1,21 @@
+# 05_Revision_Runs
+
+Runs executed for the BSPC major revision, one numbered folder per run. Each folder holds the
+notebook exactly as it ran, its result files and figures, and a README saying what the run was,
+which reviewer comments it bears on, what it showed and what the caveats are.
+
+Numbering is the order the runs were executed, not the order of the reviewer comments.
+
+| # | Folder | Kaggle kernel | Date | Machine | Bears on | In one line |
+|---|---|---|---|---|---|---|
+| 01 | [`01_pretraining_vs_random_init_warm_seed42/`](01_pretraining_vs_random_init_warm_seed42/) | [`proutkarshtiwari/oncobridge-pretraining-control`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-pretraining-control) | 2026-12-18 | 2x Tesla T4, ~2.5 h | R3-2, R3-3, R4-1, editor's control demand | Pretrained vs random-init Stage 2 on the warm split, seed 42: pooled PCC near-identical, per-drug gap not significant on one seed, pretraining roughly halves epochs and wall time |
+| 02 | [`02_data_checks_patient_independence_drugmean_baseline_missingness/`](02_data_checks_patient_independence_drugmean_baseline_missingness/) | [`proutkarshtiwari/oncobridge-data-checks-c1-c2-c3`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-data-checks-c1-c2-c3) | 2026-12-19 | CPU, 3.1 min | R3-1, R3-4, R3-6, R4 technical 3, R5-3, editor's point 1 | Patient independence verified (7,912 samples, 7,912 patients, no patient spans a split), drug-mean baseline matches the model on pooled PCC, pre-imputation missingness measured per modality |
+
+## Conventions
+
+- Folder name describes the run, not the kernel slug or the date.
+- `notebook/` the notebook that actually ran; `results/` metrics, per-item CSVs, JSON and run log;
+  `figures/` the 300 DPI PNG and PDF pairs where a run produced figures.
+- A run is archived here once it has completed on Kaggle, whether or not its finding has been
+  folded into the manuscript. The README states findings; claim decisions live in the manuscript
+  and the response letter.
