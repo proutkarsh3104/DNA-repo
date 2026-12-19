@@ -1,0 +1,8 @@
+metric,value
+n_samples,7912
+n_unique_sample_ids_15char,7912
+n_unique_patient_ids_12char,7912
+n_patients_with_multiple_samples,0
+n_surplus_rows_at_patient_level,0
+n_samples_type_01,7551
+n_samples_type_06,361
