@@ -43,3 +43,10 @@ Modality files: `mrna_only` → `mrna_cnv` → `mrna_cnv_mut` → `mrna_cnv_mut_
 
 **Note:** the `25 class` and `32 class` min-50 notebooks in the original folder are byte-identical,
 and their outputs report **28 classes**, so they are kept once here under `28class_min50_*`.
+
+## 05_Revision_Runs
+Experiments run for the BSPC major revision, one folder per run, each with its own README.
+
+| Folder | What it is |
+|---|---|
+| `01_pretraining_vs_random_init_warm_seed42/` | Pretrained vs random-init Stage 2 control on the warm split (seed 42), built from `03_Stage2_Drug_Response/stage2_warm_split.ipynb` |
