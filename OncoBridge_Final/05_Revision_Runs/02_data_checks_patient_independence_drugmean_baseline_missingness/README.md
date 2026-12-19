@@ -1,7 +1,7 @@
 # Revision data checks: C1, C2, C3
 
 CPU-only run for the BSPC major revision, 19 December 2026.
-Kaggle kernel: `proutkarshtiwari/oncobridge-data-checks-c1-c2-c3` (private, no GPU, internet off).
+Kaggle kernel: [`proutkarshtiwari/oncobridge-data-checks-c1-c2-c3`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-data-checks-c1-c2-c3) (private, no GPU, internet off).
 Total runtime 3.1 minutes.
 
 Inputs attached to the run:
@@ -11,7 +11,7 @@ Inputs attached to the run:
 - `proutkarshtiwari/smiles2-training-data` (the nine IC50 split files)
 - kernel output of `proutkarshtiwari/smiles-traininng-2-v1` (saved per-drug metrics of the warm Stage 2 run)
 
-Files here: the notebook that ran, its full log (`run_log.txt`) and the six result CSVs.
+Files here: the notebook that ran, its full log (`results/run_log.txt`) and the six result CSVs, under `notebook/` and `results/`.
 
 These are findings. None of the claim decisions they bear on have been settled yet.
 
@@ -43,7 +43,7 @@ Replaying the Stage 1 split (stratified 70/15/15, seed 42, min class 10, 7,903 s
 train 5,532, val 1,185, test 1,186, with zero shared patient ids between any pair of partitions.
 
 The cell-cold split holds 388 cell lines: 279 train, 31 val, 78 test, pairwise overlap zero.
-`c2_cellcold_split_identifiers.csv` lists every line with its partition, DepMap ModelID, COSMIC id,
+`results/c2_cellcold_split_identifiers.csv` lists every line with its partition, DepMap ModelID, COSMIC id,
 cancer type and pair count, and is ready to serve as supplementary material.
 
 **Means.** Truncating at 15 characters rather than 12 did not cost patient independence on this
