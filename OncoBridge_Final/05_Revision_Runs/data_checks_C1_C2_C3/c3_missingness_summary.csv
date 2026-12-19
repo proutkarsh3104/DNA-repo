@@ -1,0 +1,5 @@
+modality,rows,cols,n_values,n_missing,missing_pct,coverage
+mRNA,20531,11069,227257639,3973192,1.7483205482038824,full file
+CNV,24776,10845,268695720,0,0.0,full file
+Mutation,40543,9104,369103472,0,0.0,full file
+Methylation450,20000,9664,193280000,258200,0.1335885761589404,"leading 20,000 probes of ~485k"
