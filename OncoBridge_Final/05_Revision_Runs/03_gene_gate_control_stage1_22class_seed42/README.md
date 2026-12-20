@@ -12,11 +12,13 @@ Reviewer 5 comment 1 and part of editor comment 2: whether the gene-importance g
 ## Results (held-out test set, 22 classes)
 | Arm | Test accuracy | Weighted F1 | Macro F1 | MCC | Epochs run | Trainable params |
 |---|---|---|---|---|---|---|
-| Gate (main run) | 95.74% | 0.9566 | 0.9486 | 0.9550 | 105, early stop | 82.7M |
+| Gate (main run) | 95.83% | 0.9581 | 0.9488 | 0.9560 | 105, early stop | 82.7M |
 | No gate (this run) | 96.19% | 0.9612 | 0.9550 | 0.9598 | 140, no early stop | 82,699,802 |
 
 Validation for this arm: accuracy 95.46%, weighted F1 0.9537, macro F1 0.9489, MCC 0.9521.
 Per-class precision, recall and F1 are in `results/e4_per_class_test_nogate_seed42.csv`; raw probabilities and labels for both val and test are in the two `.npz` files, so any further metric can be recomputed without the GPU.
+
+The gated figures are the project's standing Stage 1 numbers for the published checkpoint. That checkpoint has been scored more than once: its training log prints 95.74% and the later readout kernel scored the same file on the same split at 95.826% with macro F1 0.9496. Those are not separate trainings, only non-deterministic inference, mixed precision over two GPUs, which moves Stage 1 accuracy by about 0.1 points. Read every gap below against that noise floor as well as against the seed-to-seed spread.
 
 Removing the gate is slightly ahead on every metric reported here. **This does not establish that removing the gate is better.** Each arm is a single run at one seed, and a gap of 0.45 points of accuracy, five test samples out of 1,102, is well inside what seed-to-seed variation produces on this cohort. The finding is that the gate is not carrying the result: accuracy does not depend on it. Whether identity is genuinely better cannot be answered without repeated seeds per arm.
 
