@@ -1,0 +1,47 @@
+{
+  "seed": 202,
+  "split_mode": "70/15/15 stratified, random_state=SEED",
+  "n_classes": 22,
+  "n_train": 5138,
+  "n_val": 1101,
+  "n_test": 1102,
+  "epochs_run": 140,
+  "epochs_max": 140,
+  "best_val_acc": 96.18528610354224,
+  "val": {
+    "accuracy": 96.18528610354224,
+    "weighted_f1": 0.9621624788295583,
+    "macro_f1": 0.9527538932743645,
+    "mcc": 0.9597373506062333
+  },
+  "test": {
+    "accuracy": 95.6442831215971,
+    "weighted_f1": 0.9566305682239185,
+    "macro_f1": 0.9482199802583334,
+    "mcc": 0.9540571909550994
+  },
+  "classes": [
+    "bladder urothelial carcinoma",
+    "brain lower grade glioma",
+    "breast invasive carcinoma",
+    "cervical & endocervical cancer",
+    "colon adenocarcinoma",
+    "esophageal carcinoma",
+    "head & neck squamous cell carcinoma",
+    "kidney clear cell carcinoma",
+    "kidney papillary cell carcinoma",
+    "liver hepatocellular carcinoma",
+    "lung adenocarcinoma",
+    "lung squamous cell carcinoma",
+    "pancreatic adenocarcinoma",
+    "pheochromocytoma & paraganglioma",
+    "prostate adenocarcinoma",
+    "sarcoma",
+    "skin cutaneous melanoma",
+    "stomach adenocarcinoma",
+    "testicular germ cell tumor",
+    "thymoma",
+    "thyroid carcinoma",
+    "uterine corpus endometrioid carcinoma"
+  ]
+}
