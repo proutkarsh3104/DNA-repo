@@ -1,0 +1,67 @@
+{
+  "mrna": {
+    "n_genes": 8011,
+    "gate_mean": 0.8175492991405543,
+    "gate_sd": 0.004863646749728984,
+    "gate_min": 0.8019480009832833,
+    "gate_max": 0.8334919082585229,
+    "logit_mean_shift_from_init": 0.00016885243645471486,
+    "logit_sd": 0.03261041256961473,
+    "max_abs_logit_move": 0.11058008670806885,
+    "frac_moved_more_than_0.05_logit": 0.12370490575458744,
+    "n_gates_below_0.5": 0,
+    "n_gates_below_0.75": 0,
+    "spearman_gate_vs_gene_variance": 0.017435181099184748,
+    "spearman_p": 0.11866613085470533
+  },
+  "cnv": {
+    "n_genes": 3500,
+    "gate_mean": 0.8175345453980369,
+    "gate_sd": 0.0035037232653291864,
+    "gate_min": 0.8051046253647595,
+    "gate_max": 0.8292460689627503,
+    "logit_mean_shift_from_init": -9.246884073529925e-05,
+    "logit_sd": 0.023493091759591498,
+    "max_abs_logit_move": 0.08149063587188721,
+    "frac_moved_more_than_0.05_logit": 0.025714285714285714,
+    "n_gates_below_0.5": 0,
+    "n_gates_below_0.75": 0,
+    "spearman_gate_vs_gene_variance": 0.008864144694486672,
+    "spearman_p": 0.6001165950706404
+  },
+  "mut": {
+    "n_genes": 2500,
+    "gate_mean": 0.8176243162415661,
+    "gate_sd": 0.0020835685785384243,
+    "gate_min": 0.8112829838692702,
+    "gate_max": 0.8282615449610339,
+    "logit_mean_shift_from_init": 0.00039627704620361326,
+    "logit_sd": 0.013980469009338756,
+    "max_abs_logit_move": 0.0733562707901001,
+    "frac_moved_more_than_0.05_logit": 0.0004,
+    "n_gates_below_0.5": 0,
+    "n_gates_below_0.75": 0,
+    "spearman_gate_vs_gene_variance": 0.03795455974824324,
+    "spearman_p": 0.057766915388371955
+  },
+  "meth": {
+    "n_genes": 6000,
+    "gate_mean": 0.8175352438212653,
+    "gate_sd": 0.002760106059080854,
+    "gate_min": 0.8071849068872519,
+    "gate_max": 0.826717532153763,
+    "logit_mean_shift_from_init": -0.00015421571334203084,
+    "logit_sd": 0.018512571640301394,
+    "max_abs_logit_move": 0.06817889213562012,
+    "frac_moved_more_than_0.05_logit": 0.010166666666666666,
+    "n_gates_below_0.5": 0,
+    "n_gates_below_0.75": 0,
+    "spearman_gate_vs_gene_variance": 0.026653446727773398,
+    "spearman_p": 0.03896998471009407
+  },
+  "max_possible_logit_shift_approx": 0.12636685892775598,
+  "gate_range_possible_approx": [
+    0.7979665080106053,
+    0.8356713268096964
+  ]
+}
