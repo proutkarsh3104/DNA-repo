@@ -22,6 +22,9 @@ Removing the gate is slightly ahead on every metric reported here. **This does n
 
 Esophageal carcinoma is the only class below 85% accuracy in this arm, against two in the gated main run (esophageal and cervical).
 
+## Companion run: what the gates hold
+`gate_readout/` reads the gene gates out of the published checkpoint. Every gate in all four modalities sits at about 0.8176, the initialisation value; none falls below 0.75, and the learning-rate schedule allows a logit move of only about 0.13, where closing a gene to 0.5 would need 1.5. The gate therefore applies a near-uniform rescaling rather than selecting genes, which is the likely reason replacing it with identity costs nothing. See `gate_readout/README.md`.
+
 ## Caveats
 1. **One seed per arm.** No dispersion, no significance, no error bars.
 2. The no-gate arm ran all 140 epochs without triggering early stopping, while the gated main run stopped at 105. The two arms therefore had different training lengths, which is a consequence of the same early-stopping rule rather than a choice, but it is a difference beyond the gate itself.

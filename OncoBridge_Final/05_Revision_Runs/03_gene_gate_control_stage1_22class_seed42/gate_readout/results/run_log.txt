@@ -1,0 +1,151 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+checkpoint candidates: ['/kaggle/input/notebooks/proutkarshtiwari/best-oncobridge-mmcat-methylation-id-genemappe/oncobridge_v7_best.pt']
+using /kaggle/input/notebooks/proutkarshtiwari/best-oncobridge-mmcat-methylation-id-genemappe/oncobridge_v7_best.pt (331 MB)
+gate tensors found: ['mrna_enc.gene_gate.logits', 'cnv_enc.gene_gate.logits', 'mut_enc.gene_gate.logits', 'meth_enc.gene_gate.logits']
+  mrna  n_genes =  8011  logit range [1.3985, 1.6106]
+  cnv   n_genes =  3500  logit range [1.4185, 1.5803]
+  mut   n_genes =  2500  logit range [1.4584, 1.5734]
+  meth  n_genes =  6000  logit range [1.4318, 1.5625]
+
+start value: logit 1.5 -> gate 0.8176
+sum of learning rates over the 870 steps to the best epoch: 0.1264
+=> a gate logit can move by about 0.13 at most, i.e. the gate can only range 0.798 to 0.836
+   (closing a gene to 0.5 would need a logit move of 1.5, 12x the maximum available)
+   Adam can overshoot lr slightly in early steps, so treat this as approximate, not exact.
+classes kept: 22 | samples: 7341
+split: train 5138 | val 1101 | test 1102
+  mrna  auto-k=8011 -> 8011 genes | matches model | first columns: ['A1BG', 'A1CF', 'A2M']
+  cnv   auto-k=13429 -> 3500 genes | matches model | first columns: ['A1BG', 'A1CF', 'A2M']
+  mut   auto-k=10015 -> 2500 genes | matches model | first columns: ['A1BG', 'A1CF', 'A2M']
+  meth  auto-k=7516 -> 6000 genes | matches model | first columns: ['A1BG', 'A1CF', 'A2M']
+selection replayed in 42s. Counts match for all four modalities.
+NOTE: matching counts is a necessary check, not proof that every gene identity is aligned.
+mrna  gate mean 0.8175 sd 0.0049 range [0.8019, 0.8335] | max logit move 0.111 | below 0.5: 0 | rho(gate, variance) = +0.017
+cnv   gate mean 0.8175 sd 0.0035 range [0.8051, 0.8292] | max logit move 0.081 | below 0.5: 0 | rho(gate, variance) = +0.009
+mut   gate mean 0.8176 sd 0.0021 range [0.8113, 0.8283] | max logit move 0.073 | below 0.5: 0 | rho(gate, variance) = +0.038
+meth  gate mean 0.8175 sd 0.0028 range [0.8072, 0.8267] | max logit move 0.068 | below 0.5: 0 | rho(gate, variance) = +0.027
+
+=== mrna: top 15 by gate value ===
+     gene     gate  train_variance
+     LHX8 0.833492        2.642461
+    ASAH2 0.832706        1.658539
+HSP90AB2P 0.831702        1.567602
+   SPRR2B 0.831530        5.549206
+   CELA3A 0.831262        3.018678
+      INS 0.831243        4.623766
+     PAX1 0.830779        6.728814
+    TFDP3 0.830669        2.098469
+     LIPF 0.830534        3.590746
+      PPY 0.830509        2.410840
+    ACTA1 0.830399        6.250707
+   MALAT1 0.830250        1.689464
+     GAD2 0.830009        3.539308
+     DMP1 0.829995        1.567841
+  CXADRP3 0.829973        1.868295
+--- mrna: bottom 5 ---
+  gene     gate  train_variance
+CYP2J2 0.804099        6.617846
+ LMOD1 0.803531        4.507366
+ PLIN1 0.803278        5.787062
+  MYOG 0.802106        2.542343
+ MYH11 0.801948        9.298046
+
+=== cnv: top 15 by gate value ===
+    gene     gate  train_variance
+  NUP210 0.829246        0.415510
+    ATN1 0.828397        0.397924
+   ITPR1 0.827721        0.431819
+   OPCML 0.827619        0.407704
+   TIMP4 0.827493        0.427918
+ TAS2R20 0.827397        0.400855
+  SLC6A6 0.827221        0.414392
+  GRIN2B 0.826993        0.400727
+ ZMYND11 0.826956        0.427703
+   SATB1 0.826869        0.397701
+  TMEM43 0.826822        0.411322
+SCARNA10 0.826771        0.397279
+ C12orf5 0.826515        0.397207
+  SLAMF1 0.826448        0.399611
+    CAV3 0.826215        0.421308
+--- cnv: bottom 5 ---
+   gene     gate  train_variance
+AKR1B15 0.808011        0.399743
+  CPNE7 0.807790        0.438116
+   MPDZ 0.807393        0.454522
+ GTPBP4 0.807180        0.414466
+  CNOT6 0.805105        0.410811
+
+=== mut: top 15 by gate value ===
+   gene     gate  train_variance
+   TP53 0.828262        0.229924
+   PTEN 0.824672        0.065491
+   KRAS 0.824422        0.068820
+  FBXW7 0.824216        0.041341
+TUBGCP6 0.824040        0.022995
+ ZNF208 0.823928        0.044529
+   EGFR 0.823770        0.031264
+CYP11B1 0.823585        0.016458
+  UNC5C 0.823516        0.021881
+  ADCY8 0.823295        0.040629
+  PTPRT 0.823264        0.049440
+  TECTA 0.823224        0.034348
+   MYH1 0.823206        0.046641
+COL14A1 0.823105        0.037769
+  APLP1 0.822912        0.016834
+--- mut: bottom 5 ---
+  gene     gate  train_variance
+  LRP4 0.811981        0.023737
+  GNAS 0.811716        0.022439
+  VAV3 0.811619        0.017210
+ NPAS3 0.811443        0.019458
+DNMT3A 0.811283        0.018335
+
+=== meth: top 15 by gate value ===
+    gene     gate  train_variance
+   RAB6C 0.826718        0.017162
+   CPXM2 0.826672        0.017410
+    RPGR 0.826664        0.021854
+     SP9 0.826543        0.018445
+ DPY19L2 0.826336        0.028723
+   NPY5R 0.826314        0.020809
+   FOXI2 0.826294        0.031810
+ C2orf74 0.826200        0.031821
+  ZNF470 0.826147        0.018364
+  ZNF461 0.825895        0.013831
+PNLIPRP1 0.825788        0.021054
+ SLC22A8 0.825773        0.017025
+  TFAP2D 0.825747        0.018434
+KIAA0408 0.825700        0.030159
+  ZNF808 0.825632        0.007694
+--- meth: bottom 5 ---
+    gene     gate  train_variance
+     NDP 0.808451        0.024484
+  OR51E2 0.808378        0.029571
+ FAM124B 0.807556        0.027371
+ SLC10A6 0.807479        0.034366
+HIST1H3F 0.807185        0.032682
+saved gate_distribution.png / .pdf
+
+Files written:
+   gate_distribution.pdf
+   gate_distribution.png
+   gate_summary.json
+   gate_top_bottom_genes.csv
+   gate_values_per_gene.csv
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 23800 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 335542 bytes to __results__.html
