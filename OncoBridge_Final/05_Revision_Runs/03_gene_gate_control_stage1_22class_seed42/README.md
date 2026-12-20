@@ -20,7 +20,7 @@ Per-class precision, recall and F1 are in `results/e4_per_class_test_nogate_seed
 
 The gated figures are the project's standing Stage 1 numbers for the published checkpoint. That checkpoint has been scored more than once: its training log prints 95.74% and the later readout kernel scored the same file on the same split at 95.826% with macro F1 0.9496. Those are not separate trainings, only non-deterministic inference, mixed precision over two GPUs, which moves Stage 1 accuracy by about 0.1 points. Read every gap below against that noise floor as well as against the seed-to-seed spread.
 
-Removing the gate is slightly ahead on every metric reported here. **This does not establish that removing the gate is better.** Each arm is a single run at one seed, and a gap of 0.45 points of accuracy, five test samples out of 1,102, is well inside what seed-to-seed variation produces on this cohort. The finding is that the gate is not carrying the result: accuracy does not depend on it. Whether identity is genuinely better cannot be answered without repeated seeds per arm.
+Removing the gate is slightly ahead on every metric reported here. **This does not establish that removing the gate is better.** Each arm is a single run at one seed, and a gap of 0.36 points of accuracy, four test tumours out of 1,102, is well inside both the 0.48-point seed-to-seed standard deviation measured in run 05 and the roughly 0.1-point evaluation noise. The finding is that the gate is not carrying the result: accuracy does not depend on it. Whether identity is genuinely better cannot be answered without repeated seeds per arm.
 
 Esophageal carcinoma is the only class below 85% accuracy in this arm, against two in the gated main run (esophageal and cervical).
 
