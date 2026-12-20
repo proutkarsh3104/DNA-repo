@@ -53,3 +53,4 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 | `02_data_checks_patient_independence_drugmean_baseline_missingness/` | CPU data checks C1, C2 and C3: patient-level independence of the Stage 1 splits, drug-mean and drug-only baselines for Stage 2, and per-modality missingness before imputation |
 | `03_gene_gate_control_stage1_22class_seed42/` | Stage 1 22-class control with the learned gene-importance gate replaced by identity (seed 42, matched split), answering whether the gate carries the reported accuracy |
 | `04_imputation_leakage_train_only_fill_check/` | How far the Stage 1 input moves when mRNA and methylation fills are computed on training samples only, the follow-up to the C3 missingness check |
+| `05_stage1_repeated_splits_seeds_42_101_202/` | Stage 1 repeated on three stratified splits with dispersion, plus the discarded early-stopping attempt that showed how patience truncates the one-cycle schedule |

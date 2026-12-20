@@ -1,0 +1,3 @@
+run,n_test,test_accuracy,boot_ci95_low,boot_ci95_high,n_boot
+seed 101,1102,94.9183,93.5572,96.1887,2000
+seed 202,1102,95.6443,94.3739,96.824,2000
