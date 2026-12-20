@@ -4,12 +4,13 @@ Runs executed for the BSPC major revision, one numbered folder per run. Each fol
 notebook exactly as it ran, its result files and figures, and a README saying what the run was,
 which reviewer comments it bears on, what it showed and what the caveats are.
 
-Numbering is the order the runs were executed, not the order of the reviewer comments.
+Numbering is the order the runs were executed, not the order of the reviewer comments. Run 03 was executed on the second Kaggle account, `proutkarshalternate`; runs 01 and 02 on `proutkarshtiwari`.
 
 | # | Folder | Kaggle kernel | Date | Machine | Bears on | In one line |
 |---|---|---|---|---|---|---|
 | 01 | [`01_pretraining_vs_random_init_warm_seed42/`](01_pretraining_vs_random_init_warm_seed42/) | [`proutkarshtiwari/oncobridge-pretraining-control`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-pretraining-control) | 2026-12-18 | 2x Tesla T4, ~2.5 h | R3-2, R3-3, R4-1, editor's control demand | Pretrained vs random-init Stage 2 on the warm split, seed 42: pooled PCC near-identical, per-drug gap not significant on one seed, pretraining roughly halves epochs and wall time |
 | 02 | [`02_data_checks_patient_independence_drugmean_baseline_missingness/`](02_data_checks_patient_independence_drugmean_baseline_missingness/) | [`proutkarshtiwari/oncobridge-data-checks-c1-c2-c3`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-data-checks-c1-c2-c3) | 2026-12-19 | CPU, 3.1 min | R3-1, R3-4, R3-6, R4 technical 3, R5-3, editor's point 1 | Patient independence verified (7,912 samples, 7,912 patients, no patient spans a split), drug-mean baseline matches the model on pooled PCC, pre-imputation missingness measured per modality |
+| 03 | [`03_gene_gate_control_stage1_22class_seed42/`](03_gene_gate_control_stage1_22class_seed42/) | [`proutkarshalternate/oncobridge-e4-stage1-nogate`](https://www.kaggle.com/code/proutkarshalternate/oncobridge-e4-stage1-nogate) | 2026-12-20 | 2x Tesla T4, ~6.5 h | R5-1, part of editor comment 2 | Stage 1 with the gene gate replaced by identity: 96.19% test accuracy against 95.74% with the gate, one seed per arm, so the gap is not established and the finding is that accuracy does not depend on the gate |
 
 ## Conventions
 
