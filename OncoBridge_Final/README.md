@@ -54,3 +54,4 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 | `03_gene_gate_control_stage1_22class_seed42/` | Stage 1 22-class control with the learned gene-importance gate replaced by identity (seed 42, matched split), answering whether the gate carries the reported accuracy |
 | `04_imputation_leakage_train_only_fill_check/` | How far the Stage 1 input moves when mRNA and methylation fills are computed on training samples only, the follow-up to the C3 missingness check |
 | `05_stage1_repeated_splits_seeds_42_101_202/` | Stage 1 repeated on three stratified splits with dispersion, plus the discarded early-stopping attempt that showed how patience truncates the one-cycle schedule |
+| `06_fusion_ablation_average_and_mlp_seed42/` | Average and MLP fusion in place of the cross-modal attention layers, with a readout of what the published model's fusion weights hold |
