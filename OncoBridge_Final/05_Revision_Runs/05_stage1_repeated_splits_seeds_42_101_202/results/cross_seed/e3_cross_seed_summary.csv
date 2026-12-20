@@ -1,10 +1,13 @@
+"# Stage 1 (22-class) across three stratified splits. Seed-42 arm uses 95.83% / 0.9581 / 0.9488 / 0.9560,"
+# the project-wide figure for that checkpoint; the 95.74% in its training log is the same checkpoint
+"# scored again under non-deterministic inference, a difference of about 0.1 points."
 metric,mean,sd,ci95_low,ci95_high,min,max,n_runs
-Test accuracy (%),95.4342,0.4493,94.318,96.5504,94.9183,95.74,3
-Weighted F1,0.9538,0.0049,0.9416,0.966,0.9481,0.9566,3
-Macro F1,0.9454,0.0053,0.9323,0.9584,0.9393,0.9486,3
-MCC,0.9518,0.0047,0.9401,0.9636,0.9464,0.955,3
+Test accuracy (%),95.4642,0.4818,94.2673,96.6611,94.9183,95.83,3
+Weighted F1,0.9543,0.0054,0.9409,0.9677,0.9481,0.9581,3
+Macro F1,0.9454,0.0053,0.9322,0.9586,0.9393,0.9488,3
+MCC,0.9522,0.0051,0.9395,0.9648,0.9464,0.956,3
 
 run,epochs,test_accuracy,weighted_f1,macro_f1,mcc
-seed 42,105 of 140 (early stop),95.74,0.9566,0.9486,0.955
+seed 42,105 of 140 (early stop),95.83,0.9581,0.9488,0.956
 seed 101,140 (fixed),94.9183,0.9481,0.9393,0.9464
 seed 202,140 (fixed),95.6443,0.9566,0.9482,0.9541

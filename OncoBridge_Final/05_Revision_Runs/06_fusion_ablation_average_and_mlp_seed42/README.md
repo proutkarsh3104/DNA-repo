@@ -34,7 +34,7 @@ The honest reading is that cross-modal attention is not carrying Stage 1's accur
 - Forcing all four weights to a uniform 0.25 in the same trained model changes **two patients of 1,102**: accuracy 95.83% to 95.64%, macro F1 0.9496 to 0.9472, predictions agreeing on 99.73% of cases. So the routing is sharp, systematic and almost free of consequence for accuracy.
 
 ## Caveats
-1. One seed per arm, seed 42. Run 05 puts the seed-to-seed standard deviation of Stage 1 accuracy at 0.45 points, and re-evaluation of one checkpoint moves it by about 0.1; both are wider than every gap in the table above. That is the main reason none of these differences can be called real.
+1. One seed per arm, seed 42. Run 05 puts the seed-to-seed standard deviation of Stage 1 accuracy at 0.48 points, and re-evaluation of one checkpoint moves it by about 0.1; both are wider than every gap in the table above. That is the main reason none of these differences can be called real.
 2. The concatenation row comes from the earlier ablation study, not from this run, and was not re-scored here; no McNemar is available for it.
 3. The readout describes one checkpoint. Whether another seed routes tumours the same way was not tested.
 4. The two trained checkpoints (331 MB each) stay on Kaggle.

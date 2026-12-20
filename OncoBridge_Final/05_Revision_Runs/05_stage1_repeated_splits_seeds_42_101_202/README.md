@@ -16,18 +16,18 @@ Reviewer 3's request for repeated runs with dispersion, and the editor's point t
 ## Results (held-out test set, 22 classes)
 | Run | Epochs | Test accuracy | Weighted F1 | Macro F1 | MCC |
 |---|---|---|---|---|---|
-| seed 42 (main run) | 105 of 140, early stopping on | 95.74% (training log) / 95.83% published | 0.9566 | 0.9486 | 0.9550 |
+| seed 42 (main run) | 105 of 140, early stopping on | 95.83% | 0.9581 | 0.9488 | 0.9560 |
 | seed 101 | 140, early stopping off | 94.92% | 0.9481 | 0.9393 | 0.9464 |
 | seed 202 | 140, early stopping off | 95.64% | 0.9566 | 0.9482 | 0.9541 |
-| **Across the three** | | **95.43% ± 0.45** | 0.9538 ± 0.0049 | 0.9454 ± 0.0053 | 0.9518 ± 0.0047 |
+| **Across the three** | | **95.46% ± 0.48** | 0.9543 ± 0.0054 | 0.9454 ± 0.0053 | 0.9522 ± 0.0051 |
 
-95% interval for accuracy across seeds, 94.32 to 96.55. Within-run bootstrap intervals over 2,000 resamples of the test set: 93.56 to 96.19 for seed 101, 94.37 to 96.82 for seed 202 (`results/cross_seed/e3_bootstrap_ci.csv`).
+95% interval for accuracy across seeds, 94.27 to 96.66. Within-run bootstrap intervals over 2,000 resamples of the test set: 93.56 to 96.19 for seed 101, 94.37 to 96.82 for seed 202 (`results/cross_seed/e3_bootstrap_ci.csv`).
 
 The published figure is the highest of the three but sits inside the spread, so it is not an outlier. The honest way to report Stage 1 is the mean with its dispersion, naming the headline accuracy as the seed-42 run rather than as the result.
 
 Seed 101 had the **highest** validation accuracy of the three, 96.46%, and the lowest test accuracy. That is ordinary split noise and is worth one sentence at most.
 
-**On the seed-42 figure.** The pooled statistics above were computed with the seed-42 training log's 95.74%. The paper's figure for that same checkpoint is 95.83%, and the two are the same training scored twice under non-deterministic inference rather than two runs: the readout kernel in run 06 scored the released `oncobridge_v7_best.pt` on this split at 95.826%. Evaluation noise on Stage 1 is therefore about 0.1 points, small against the 0.45-point seed-to-seed SD but not zero. Recomputing the pooled figures with 95.83% in place of 95.74% raises the mean by roughly 0.03 points and is left to the step thread that owns E3, so the numbers here continue to match `results/cross_seed/e3_cross_seed_summary.csv` exactly as the run produced them.
+**On the seed-42 figure.** The seed-42 arm is the project's figure for that checkpoint, 95.83%. Its training log prints 95.74% for the same checkpoint on the same split; the two are one training scored twice under non-deterministic inference, mixed precision across two GPUs, and the readout kernel in run 06 independently scored the released `oncobridge_v7_best.pt` on this split at 95.826%. Evaluation noise is therefore about 0.1 accuracy points, small against the 0.48-point seed-to-seed SD but not zero, and worth a methods sentence. The pooled figures above were recomputed on 95.83% and match `results/cross_seed/e3_cross_seed_summary.csv`, whose header records which seed-42 figure it uses.
 
 ## The discarded first attempt, and why
 Seeds 101 and 202 were first run with the original rule, patience 18. Both stopped early: seed 101 at epoch 26 for **70.33%** test accuracy, seed 202 at epoch 66 for **93.47%**. Kernels `oncobridge-e3-stage1-seed101` and `oncobridge-e3-stage1-seed202`; their metrics and logs are kept here under `results/first_attempt_seed101_earlystop/` and `results/first_attempt_seed202_earlystop/`.
