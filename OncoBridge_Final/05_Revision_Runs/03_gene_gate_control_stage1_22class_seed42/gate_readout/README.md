@@ -2,7 +2,7 @@
 
 ## What the run was
 - Kaggle kernel [`proutkarshtiwari/oncobridge-e4-gate-readout`](https://www.kaggle.com/code/proutkarshtiwari/oncobridge-e4-gate-readout) (private, CPU, about 3 min), run 2026-12-20, first account.
-- Reads the four gene-gate vectors straight out of the published Stage 1 checkpoint (`oncobridge_v7_best.pt`, the 95.74% run) and replays gene selection so each gate can be attached to a gene name.
+- Reads the four gene-gate vectors straight out of the published Stage 1 checkpoint (`oncobridge_v7_best.pt`, the published 95.83% Stage 1 model) and replays gene selection so each gate can be attached to a gene name.
 - Companion to the no-gate control in the parent folder: that run asks whether the gate changes accuracy, this one asks what the gate learned.
 
 ## Found
