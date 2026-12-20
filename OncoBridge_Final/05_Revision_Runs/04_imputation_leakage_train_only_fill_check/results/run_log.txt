@@ -1,0 +1,288 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+
+==============================================================================
+  0. INPUTS
+==============================================================================
+  mrna_raw    /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/EBAdjustPANCAN_IlluminaHiSeq_RNASeqV2.geneExp.xena
+  cnv_raw     /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/Gistic2_CopyNumber_Gistic2_all_thresholded.by_genes
+  mut_raw     /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/mc3.v0.2.8.PUBLIC.nonsilentGene.xena
+  probe_map   /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/probeMap_illuminaMethyl450_hg19_GPL16304_TCGAlegacy
+  mrna_final  /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data-muationmrnacnvmethyl-idgene/mrna_final.parquet
+  meth_final  /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data-muationmrnacnvmethyl-idgene/meth_final.parquet
+  labels      /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data-muationmrnacnvmethyl-idgene/labels_final.parquet
+  meth_raw    /kaggle/input/datasets/proutkarshtiwari/multi-omnics-data/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena/jhu-usc.edu_PANCAN_HumanMethylation450.betaValue_whitelisted.tsv.synapse_download_5096262.xena
+
+==============================================================================
+  1. STAGE 1 SPLIT REPLAY
+==============================================================================
+  samples in matrix : 7,912
+  Stage 1 samples   : 7,341 in 22 classes
+  train         : 5,138
+  val           : 1,101
+  test          : 1,102
+  not_in_stage1 : 571
+  Matches the main run log (Train=5138 | Val=1101 | Test=1102).
+
+==============================================================================
+  2. RAW mRNA
+==============================================================================
+  cleaned raw mRNA (11060, 20530)  (66s)  [preprocessing log: (11060, 20530)]
+  CNV genes 23,705 | mutation genes 40,543
+  mrna_final.parquet (7912, 15816)
+
+==============================================================================
+  3. PART A — mRNA FILL VALUES, ALL vs TRAIN
+==============================================================================
+  verification: max |saved - raw| at observed entries = 0.00e+00
+  verification: max |saved - all-sample mean| at gaps  = 0.00e+00
+
+  genes in final matrix            : 15,816
+  genes with any missing value     : 1,330
+  missing entries                  : 496,127 of 125,136,192 = 0.396%
+  missing entries by partition     : {'train': 347522, 'val': 76192, 'test': 69722, 'not_in_stage1': 2691}
+
+  |fill_all - fill_train| over genes with missing values
+    raw log2 units : {'p50': 0.015596263110637665, 'p90': 0.058619221299886726, 'p95': 0.07643747180700301, 'p99': 0.11945512056350731, 'p100': 0.22840404510498047}
+    in train SDs   : {'p50': 0.013267477693125402, 'p90': 0.030144616760942478, 'p95': 0.03601709454272369, 'p99': 0.062283355539150854, 'p100': 0.16852834406511966}
+    genes above x SD: {'0.01': 833, '0.02': 393, '0.05': 24, '0.1': 4, '0.2': 0}
+  worst gene: {'gene': 'ATP6V1G3', 'delta_log2': 0.10335123538970947, 'train_sd': 0.6132572889328003, 'delta_in_sd': 0.16852834406511966, 'n_missing': 804, 'missing_by_split': {'train': 558, 'val': 121, 'test': 116, 'not_in_stage1': 9}}
+  largest raw shift: MSMB  delta=-0.2284 log2, sd=4.188, n_missing=247
+
+  share of all mRNA entries whose value differs: 0.396%
+  mean |shift| over ALL mRNA entries, in train SDs: 6.24e-05
+  mean |shift| over the changed entries only     : 0.0157 SD
+  saved mrna_fill_delta_per_gene.csv
+
+==============================================================================
+  4. PART B — STAGE 1 INPUT UNDER EACH FILL
+==============================================================================
+  auto-k  all-sample fill: 7,982   (main run log: 8,011)
+  auto-k  train-only fill: 7,982
+  selected genes in common: 7,982  | only in one: 0
+
+  |z_all-fill - z_train-fill| on the 7,982 shared selected genes (standardised input the model sees):
+        n_entries  pct_entries_diff_gt_1e-3_sd  pct_entries_diff_gt_0.01_sd  pct_entries_diff_gt_0.1_sd  mean_abs_diff_sd  max_abs_diff_sd  mean_abs_diff_sd_at_imputed  pct_imputed_entries
+all    58595862.0                     2.155041                     0.253364                         0.0          0.000121         0.099958                     0.015639             0.386362
+train  41011516.0                     2.156789                     0.254926                         0.0          0.000122         0.099958                     0.015637             0.388818
+val     8788182.0                     2.165579                     0.262034                         0.0          0.000123         0.099958                     0.015641             0.400379
+test    8796164.0                     2.136363                     0.237422                         0.0          0.000117         0.099958                     0.015643             0.360907
+
+==============================================================================
+  5. PART D — 10% VARIANCE FILTER, ALL vs TRAIN
+==============================================================================
+  probes with gene mapping: 344,298  [preprocessing log: 344,298]
+
+==============================================================================
+  6. PART C — METHYLATION FILL, ALL vs TRAIN
+==============================================================================
+  raw methylation samples 9,664 | final samples located 7,912 | train 5,138
+  chunk   5 | 50,000 probes | 203s
+  chunk  10 | 100,000 probes | 407s
+  chunk  15 | 150,000 probes | 606s
+  chunk  20 | 200,000 probes | 817s
+  chunk  25 | 250,000 probes | 1022s
+  chunk  30 | 300,000 probes | 1239s
+  chunk  35 | 350,000 probes | 1452s
+  chunk  40 | 396,065 probes | 1639s
+  probes scanned 396,065 [log: 396,065] | kept 344,034 | meth genes 33,968 [log: 33,968]
+  probes with any missing value: 110,406
+  |median_all - median_train| beta : {'p50': 0.0012520000000000309, 'p90': 0.018118500000000065, 'p95': 0.027467250000000012, 'p99': 0.04760974999999992, 'p100': 0.18381450000000002}
+  ... in probe train SDs           : {'p50': 0.017436203100343592, 'p90': 0.08879199701529698, 'p95': 0.12527809293081885, 'p99': 0.19602914948808506, 'p100': 0.5808829734909884}
+
+  final methylation entries that change: 1,437,757 of 125,136,192 = 1.149%
+  |change| beta among changed entries : {'p50': 0.0001211093767778948, 'p90': 0.0008805000106804073, 'p95': 0.0015991101972758724, 'p99': 0.004897857550531626, 'p100': 0.0361500009894371}
+  |change| in gene train SDs (changed): {'p50': 0.0021231796126812696, 'p90': 0.014749827794730663, 'p95': 0.024376705288887024, 'p99': 0.05436728149652481, 'p100': 0.47119972109794617}
+  mean |change| over ALL entries, gene SDs: 6.77e-05
+  Stage 1 meth selection: k 6000 vs 6000; genes only in one set: 0  [main run log: 6000]
+
+==============================================================================
+  7. PART D — 10% VARIANCE FILTER, ALL vs TRAIN
+==============================================================================
+  rebuilt common genes: 17,574  [preprocessing log: 17,574]
+  NaNs in aligned matrix: 1,082,242  [log: 1,082,242]
+  filter on all 7,912 keeps 15,816; final genes 15,816; final genes reproduced: 15,816
+  filter on train only keeps 15,816; genes that swap: 128 (64 out, 64 in)
+  swapped genes among the 7,982 Stage 1 selected mRNA genes: 0
+
+==============================================================================
+  8. FIGURE AND RESULTS
+==============================================================================
+{
+  "split": {
+    "train": 5138,
+    "val": 1101,
+    "test": 1102,
+    "not_in_stage1": 571
+  },
+  "verification": {
+    "observed_max_abs_err": 0.0,
+    "gap_vs_allmean_max_abs_err": 0.0
+  },
+  "mrna_fill": {
+    "n_genes_final": 15816,
+    "n_genes_with_missing": 1330,
+    "n_missing_entries": 496127,
+    "n_entries": 125136192,
+    "pct_entries_changed": 0.39646963206296065,
+    "missing_by_partition": {
+      "train": 347522,
+      "val": 76192,
+      "test": 69722,
+      "not_in_stage1": 2691
+    },
+    "abs_delta_log2_quantiles": {
+      "p50": 0.015596263110637665,
+      "p90": 0.058619221299886726,
+      "p95": 0.07643747180700301,
+      "p99": 0.11945512056350731,
+      "p100": 0.22840404510498047
+    },
+    "abs_delta_sd_quantiles": {
+      "p50": 0.013267477693125402,
+      "p90": 0.030144616760942478,
+      "p95": 0.03601709454272369,
+      "p99": 0.062283355539150854,
+      "p100": 0.16852834406511966
+    },
+    "n_genes_above_sd_threshold": {
+      "0.01": 833,
+      "0.02": 393,
+      "0.05": 24,
+      "0.1": 4,
+      "0.2": 0
+    },
+    "worst_gene_in_sd": {
+      "gene": "ATP6V1G3",
+      "delta_log2": 0.10335123538970947,
+      "train_sd": 0.6132572889328003,
+      "delta_in_sd": 0.16852834406511966,
+      "n_missing": 804,
+      "missing_by_split": {
+        "train": 558,
+        "val": 121,
+        "test": 116,
+        "not_in_stage1": 9
+      }
+    },
+    "mean_abs_shift_sd_all_entries": 6.236195663482417e-05,
+    "mean_abs_shift_sd_changed_entries": 0.01572931483057973
+  },
+  "stage1_input_difference": {
+    "all": {
+      "n_entries": 58595862,
+      "pct_entries_diff_gt_1e-3_sd": 2.155041255302294,
+      "pct_entries_diff_gt_0.01_sd": 0.2533643075342078,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.00012124415661673993,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015638792887330055,
+      "pct_imputed_entries": 0.3863617536678614
+    },
+    "train": {
+      "n_entries": 41011516,
+      "pct_entries_diff_gt_1e-3_sd": 2.1567893271733722,
+      "pct_entries_diff_gt_0.01_sd": 0.25492595786997974,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.0001216016971739009,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015637390315532684,
+      "pct_imputed_entries": 0.388817618934155
+    },
+    "val": {
+      "n_entries": 8788182,
+      "pct_entries_diff_gt_1e-3_sd": 2.1655787283422216,
+      "pct_entries_diff_gt_0.01_sd": 0.2620337175538695,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.0001233513030456379,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015641191974282265,
+      "pct_imputed_entries": 0.40037859935081
+    },
+    "test": {
+      "n_entries": 8796164,
+      "pct_entries_diff_gt_1e-3_sd": 2.136363078269118,
+      "pct_entries_diff_gt_0.01_sd": 0.23742167608516623,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.00011747117969207466,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015643179416656494,
+      "pct_imputed_entries": 0.36090732278297677
+    }
+  },
+  "meth_fill": {
+    "fill_rule": "per-probe median across all samples in the raw file (section 6), before gene averaging",
+    "probes_scanned": 396065,
+    "probes_kept": 344034,
+    "probes_with_missing": 110406,
+    "abs_delta_beta_probe_quantiles": {
+      "p50": 0.0012520000000000309,
+      "p90": 0.018118500000000065,
+      "p95": 0.027467250000000012,
+      "p99": 0.04760974999999992,
+      "p100": 0.18381450000000002
+    },
+    "abs_delta_sd_probe_quantiles": {
+      "p50": 0.017436203100343592,
+      "p90": 0.08879199701529698,
+      "p95": 0.12527809293081885,
+      "p99": 0.19602914948808506,
+      "p100": 0.5808829734909884
+    },
+    "final_entries_changed": 1437757,
+    "final_entries": 125136192,
+    "pct_final_entries_changed": 1.1489537735014344,
+    "abs_change_beta_changed_quantiles": {
+      "p50": 0.0001211093767778948,
+      "p90": 0.0008805000106804073,
+      "p95": 0.0015991101972758724,
+      "p99": 0.004897857550531626,
+      "p100": 0.0361500009894371
+    },
+    "abs_change_sd_changed_quantiles": {
+      "p50": 0.0021231796126812696,
+      "p90": 0.014749827794730663,
+      "p95": 0.024376705288887024,
+      "p99": 0.05436728149652481,
+      "p100": 0.47119972109794617
+    },
+    "mean_abs_change_sd_all_entries": 6.773688801331446e-05
+  },
+  "meth_stage1_selection": {
+    "k_all": 6000,
+    "k_train": 6000,
+    "n_symmetric_diff": 0
+  },
+  "variance_filter_10pct": {
+    "n_common_rebuilt": 17574,
+    "n_nan_aligned": 1082242,
+    "keep_all": 15816,
+    "keep_train": 15816,
+    "n_swapped": 128,
+    "n_out": 64,
+    "n_in": 64,
+    "swapped_in_stage1_selection": 0,
+    "final_genes_reproduced": 15816
+  },
+  "runtime_min": 30.3213330467542
+}
+
+Total runtime 30.3 min
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 81368 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 420410 bytes to __results__.html
