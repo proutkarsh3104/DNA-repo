@@ -1,0 +1,53 @@
+{
+  "arm": "fusion_mlp",
+  "fusion_mode": "mlp",
+  "num_cross_layers": 0,
+  "use_gene_gate": true,
+  "full_model_params_reference": 82719813,
+  "seed": 42,
+  "split_mode": "70/15/15 stratified, random_state=SEED",
+  "n_classes": 22,
+  "n_train": 5138,
+  "n_val": 1101,
+  "n_test": 1102,
+  "epochs_run": 138,
+  "epochs_max": 140,
+  "trainable_params": 82724401,
+  "best_val_acc": 95.8219800181653,
+  "val": {
+    "accuracy": 95.8219800181653,
+    "weighted_f1": 0.9575234644956884,
+    "macro_f1": 0.9497538151688688,
+    "mcc": 0.9559323739940307
+  },
+  "test": {
+    "accuracy": 96.00725952813067,
+    "weighted_f1": 0.959690255812908,
+    "macro_f1": 0.9519678529088013,
+    "mcc": 0.9578834962226426
+  },
+  "classes": [
+    "bladder urothelial carcinoma",
+    "brain lower grade glioma",
+    "breast invasive carcinoma",
+    "cervical & endocervical cancer",
+    "colon adenocarcinoma",
+    "esophageal carcinoma",
+    "head & neck squamous cell carcinoma",
+    "kidney clear cell carcinoma",
+    "kidney papillary cell carcinoma",
+    "liver hepatocellular carcinoma",
+    "lung adenocarcinoma",
+    "lung squamous cell carcinoma",
+    "pancreatic adenocarcinoma",
+    "pheochromocytoma & paraganglioma",
+    "prostate adenocarcinoma",
+    "sarcoma",
+    "skin cutaneous melanoma",
+    "stomach adenocarcinoma",
+    "testicular germ cell tumor",
+    "thymoma",
+    "thyroid carcinoma",
+    "uterine corpus endometrioid carcinoma"
+  ]
+}

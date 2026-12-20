@@ -1,0 +1,418 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+E5 FUSION CONTROL — fusion_mode = mlp, cross-attention OFF, SEED = 42
+  GPU 0: Tesla T4 — 15.6 GB
+  GPU 1: Tesla T4 — 15.6 GB
+Primary device: cuda
+DataParallel: True (2 GPUs)
+Effective batch: 64 × 8 = 512
+Target: >94% accuracy (beat T-GEM 94.92%)
+Loading 4 modalities from parquet...
+  mRNA:        (7912, 15816) | RAM: 0.50 GB
+  CNV:         (7912, 15816)  | RAM: 0.13 GB
+  Mutation:    (7912, 15816)  | RAM: 0.13 GB
+  Methylation: (7912, 15816) | RAM: 0.50 GB
+  Labels:      (7912, 1)
+  Loaded in 13.6s
+
+Classes: 32
+Class distribution:
+   0. adrenocortical cancer                         n=  76  ███
+   1. bladder urothelial carcinoma                  n= 402  ████████████████
+   2. brain lower grade glioma                      n= 506  ████████████████████
+   3. breast invasive carcinoma                     n= 646  █████████████████████████
+   4. cervical & endocervical cancer                n= 275  ███████████
+   5. cholangiocarcinoma                            n=  36  █
+   6. colon adenocarcinoma                          n= 273  ██████████
+   7. diffuse large b-cell lymphoma                 n=  37  █
+   8. esophageal carcinoma                          n= 181  ███████
+   9. glioblastoma multiforme                       n=  47  █
+  10. head & neck squamous cell carcinoma           n= 488  ███████████████████
+  11. kidney chromophobe                            n=  65  ██
+  12. kidney clear cell carcinoma                   n= 255  ██████████
+  13. kidney papillary cell carcinoma               n= 260  ██████████
+  14. liver hepatocellular carcinoma                n= 348  █████████████
+  15. lung adenocarcinoma                           n= 446  █████████████████
+  16. lung squamous cell carcinoma                  n= 351  ██████████████
+  17. mesothelioma                                  n=  81  ███
+  18. ovarian serous cystadenocarcinoma             n=   9  █
+  19. pancreatic adenocarcinoma                     n= 168  ██████
+  20. pheochromocytoma & paraganglioma              n= 161  ██████
+  21. prostate adenocarcinoma                       n= 485  ███████████████████
+  22. rectum adenocarcinoma                         n=  84  ███
+  23. sarcoma                                       n= 230  █████████
+  24. skin cutaneous melanoma                       n= 361  ██████████████
+  25. stomach adenocarcinoma                        n= 367  ██████████████
+  26. testicular germ cell tumor                    n= 144  █████
+  27. thymoma                                       n= 118  ████
+  28. thyroid carcinoma                             n= 480  ███████████████████
+  29. uterine carcinosarcoma                        n=  56  ██
+  30. uterine corpus endometrioid carcinoma         n= 396  ███████████████
+  31. uveal melanoma                                n=  80  ███
+Kept 22 classes (>=100 samples). Dropped: ['adrenocortical cancer', 'cholangiocarcinoma', 'diffuse large b-cell lymphoma', 'glioblastoma multiforme', 'kidney chromophobe', 'mesothelioma', 'ovarian serous cystadenocarcinoma', 'rectum adenocarcinoma', 'uterine carcinosarcoma', 'uveal melanoma']
+Total samples: 7341
+Split: Train=5138 | Val=1101 | Test=1102
+=== Gene Selection (variance coverage=88%) ===
+  [mrna] auto-k=8011 → capped at 8011 | var range: 1.4596–24.5800 | StandardScaler
+  [cnv ] auto-k=13429 → capped at 3500 | var range: 0.3971–0.6839 | MaxAbsScaler (preserves 0)
+  [mut ] auto-k=10015 → capped at 2500 | var range: 0.0157–0.2299 | NO SCALING (biologically correct for this modality)
+  [meth] auto-k=7516 → capped at 6000 | var range: 0.0075–0.0745 | NO SCALING (biologically correct for this modality)
+
+Selected genes: {'mrna': 8011, 'cnv': 3500, 'mut': 2500, 'meth': 6000}
+Total features: 20,011
+
+Class weights: 0.517 – 2.814
+Heaviest (rarest): thymoma (w=2.81)
+Train batches: 80 | Val batches: 18
+Effective batch size: 64 × 8 = 512
+DataParallel across 2 GPUs
+
+Model: OncoBridgeMMCAT v7
+  Parameters:    82,724,401
+  embed_dim:     384
+  encoder layers: 6 per modality
+  cross-attn:    0 layers
+  classifier in: 1920 (5×E = 4 CLS + 1 fused)
+  fusion mode:   mlp (E5 control arm)
+  fusion params: 28,402,160
+  REFERENCE — full model (4 cross-attn layers + gated fusion): 82,719,813 params
+  difference from the full model: +4,588
+  Gene counts:   mRNA=8011 | CNV=3500 | Mut=2500 | Meth=6000
+  GPU memory after init: 0.33/15.6 GB
+Loss: CrossEntropyLoss | class_weights: 0.52–2.81 | label_smoothing=0.05
+Optimizer: AdamW(lr=0.0002, wd=0.0003)
+Scheduler: OneCycleLR | steps/epoch=10 | warmup=15% | total_steps=1400
+AMP: True | GradAccum: 8 | Patience: 18
+====================================================================================================
+  OncoBridge-MMCAT v7  |  4-Modality  |  mRNA + CNV + Mut + Methylation
+====================================================================================================
+  embed=384 | enc_layers=6 | cross_attn=0 | CE+CW | OneCycleLR | Mixup=0.5
+  Genes: mRNA=8011 | CNV=3500 | Mut=2500 | Meth=6000
+====================================================================================================
+  Epoch |         LR |   TrLoss |   TrAcc |  VlLoss |   VlAcc | Status                     | VRAM
+────────────────────────────────────────────────────────────────────────────────────────────────────
+      1 |   0.000021 |   3.0707 |  13.82% |  3.0434 |  22.80% | ✅ BEST                     | 1.4/16GB
+      2 |   0.000024 |   2.9348 |  26.43% |  2.9258 |  34.51% | ✅ BEST                     | 1.4/16GB
+      3 |   0.000029 |   2.7606 |  33.77% |  2.7506 |  36.42% | ✅ BEST                     | 1.4/16GB
+      4 |   0.000036 |   2.5626 |  36.74% |  2.5592 |  37.97% | ✅ BEST                     | 1.4/16GB
+      5 |   0.000044 |   2.3224 |  43.45% |  2.4087 |  30.15% | (1/18)                     | 1.4/16GB
+      6 |   0.000054 |   2.1052 |  46.92% |  2.5646 |  24.43% | (2/18)                     | 1.4/16GB
+      7 |   0.000065 |   1.8719 |  53.64% |  2.8952 |  14.80% | (3/18)                     | 1.4/16GB
+      8 |   0.000078 |   1.6786 |  58.49% |  1.7816 |  49.14% | ✅ BEST                     | 1.4/16GB
+      9 |   0.000091 |   1.4874 |  63.31% |  2.1591 |  34.24% | (1/18)                     | 1.4/16GB
+     10 |   0.000104 |   1.3904 |  66.79% |  1.8860 |  46.96% | (2/18)                     | 1.4/16GB
+     11 |   0.000117 |   1.3681 |  68.39% |  2.2903 |  29.70% | (3/18)                     | 1.4/16GB
+     12 |   0.000131 |   1.1539 |  75.47% |  2.2138 |  38.69% | (4/18)                     | 1.4/16GB
+     13 |   0.000144 |   1.1804 |  74.67% |  1.7146 |  53.68% | ✅ BEST                     | 1.4/16GB
+     14 |   0.000156 |   1.1564 |  75.18% |  2.4753 |  34.88% | (1/18)                     | 1.4/16GB
+     15 |   0.000167 |   1.1893 |  74.61% |  2.2153 |  36.33% | (2/18)                     | 1.4/16GB
+     16 |   0.000177 |   1.0934 |  78.04% |  1.4974 |  59.67% | ✅ BEST                     | 1.4/16GB
+     17 |   0.000185 |   1.2356 |  73.90% |  1.9437 |  35.69% | (1/18)                     | 1.4/16GB
+     18 |   0.000192 |   1.0703 |  78.69% |  1.6622 |  49.23% | (2/18)                     | 1.4/16GB
+     19 |   0.000196 |   0.9502 |  82.71% |  2.2736 |  33.15% | (3/18)                     | 1.4/16GB
+     20 |   0.000199 |   1.0792 |  78.19% |  1.3910 |  65.67% | ✅ BEST                     | 1.4/16GB
+     21 |   0.000200 |   0.9471 |  83.01% |  1.5165 |  56.58% | (1/18)                     | 1.4/16GB
+     22 |   0.000200 |   1.0380 |  80.92% |  2.0998 |  43.60% | (2/18)                     | 1.4/16GB
+     23 |   0.000200 |   0.9665 |  83.20% |  1.3129 |  65.12% | (3/18)                     | 1.4/16GB
+     24 |   0.000200 |   0.9553 |  83.29% |  1.2618 |  73.48% | ✅ BEST                     | 1.4/16GB
+     25 |   0.000199 |   0.9064 |  84.46% |  1.2318 |  74.39% | ✅ BEST                     | 1.4/16GB
+     26 |   0.000199 |   0.9668 |  83.35% |  1.3262 |  72.39% | (1/18)                     | 1.4/16GB
+     27 |   0.000199 |   0.8215 |  87.43% |  0.8453 |  86.10% | ✅ BEST                     | 1.4/16GB
+     28 |   0.000198 |   0.7368 |  89.83% |  1.9504 |  42.78% | (1/18)                     | 1.4/16GB
+     29 |   0.000198 |   0.7838 |  88.82% |  0.8868 |  86.29% | ✅ BEST                     | 1.4/16GB
+     30 |   0.000197 |   0.8980 |  85.62% |  1.2658 |  66.49% | (1/18)                     | 1.4/16GB
+     31 |   0.000196 |   0.7790 |  88.56% |  0.9898 |  82.56% | (2/18)                     | 1.4/16GB
+     32 |   0.000196 |   0.7912 |  87.99% |  1.0933 |  74.84% | (3/18)                     | 1.4/16GB
+     33 |   0.000195 |   0.7946 |  88.00% |  0.8750 |  85.38% | (4/18)                     | 1.4/16GB
+     34 |   0.000194 |   0.7616 |  89.69% |  0.9844 |  80.11% | (5/18)                     | 1.4/16GB
+     35 |   0.000193 |   0.7677 |  89.88% |  0.7546 |  87.74% | ✅ BEST                     | 1.4/16GB
+     36 |   0.000192 |   0.6828 |  91.64% |  0.9643 |  79.47% | (1/18)                     | 1.4/16GB
+     37 |   0.000191 |   0.7532 |  90.11% |  1.0136 |  80.20% | (2/18)                     | 1.4/16GB
+     38 |   0.000190 |   0.7235 |  91.25% |  0.7987 |  86.47% | (3/18)                     | 1.4/16GB
+     39 |   0.000189 |   0.7029 |  91.44% |  1.1540 |  76.84% | (4/18)                     | 1.4/16GB
+     40 |   0.000188 |   0.6871 |  91.66% |  0.9712 |  79.47% | (5/18)                     | 1.4/16GB
+     41 |   0.000186 |   0.6718 |  92.62% |  1.1173 |  75.30% | (6/18)                     | 1.4/16GB
+     42 |   0.000185 |   0.7042 |  91.70% |  0.7638 |  88.83% | ✅ BEST                     | 1.4/16GB
+     43 |   0.000183 |   0.7636 |  90.12% |  0.9635 |  78.75% | (1/18)                     | 1.4/16GB
+     44 |   0.000182 |   0.7056 |  91.67% |  0.6984 |  90.83% | ✅ BEST                     | 1.4/16GB
+     45 |   0.000180 |   0.6573 |  92.87% |  0.7536 |  89.74% | (1/18)                     | 1.4/16GB
+     46 |   0.000179 |   0.6900 |  92.37% |  0.8829 |  85.65% | (2/18)                     | 1.4/16GB
+     47 |   0.000177 |   0.6621 |  92.68% |  0.7818 |  88.47% | (3/18)                     | 1.4/16GB
+     48 |   0.000175 |   0.6590 |  92.98% |  0.7060 |  91.55% | ✅ BEST                     | 1.4/16GB
+     49 |   0.000174 |   0.6203 |  94.17% |  0.6681 |  90.37% | (1/18)                     | 1.4/16GB
+     50 |   0.000172 |   0.6567 |  92.92% |  0.7957 |  88.28% | (2/18)                     | 1.4/16GB
+     51 |   0.000170 |   0.6411 |  93.92% |  0.7564 |  90.10% | (3/18)                     | 1.4/16GB
+     52 |   0.000168 |   0.5968 |  94.85% |  0.6628 |  92.19% | ✅ BEST                     | 1.4/16GB
+     53 |   0.000166 |   0.6890 |  92.76% |  0.8043 |  85.74% | (1/18)                     | 1.4/16GB
+     54 |   0.000164 |   0.6184 |  94.59% |  0.7675 |  89.92% | (2/18)                     | 1.4/16GB
+     55 |   0.000162 |   0.6832 |  92.75% |  0.6758 |  91.55% | (3/18)                     | 1.4/16GB
+     56 |   0.000160 |   0.6472 |  93.98% |  0.7781 |  88.37% | (4/18)                     | 1.4/16GB
+     57 |   0.000158 |   0.6158 |  93.93% |  0.6741 |  91.46% | (5/18)                     | 1.4/16GB
+     58 |   0.000156 |   0.5158 |  97.30% |  0.6574 |  92.64% | ✅ BEST                     | 1.4/16GB
+     59 |   0.000154 |   0.6327 |  93.31% |  0.7038 |  91.19% | (1/18)                     | 1.4/16GB
+     60 |   0.000151 |   0.6156 |  94.10% |  0.7263 |  90.01% | (2/18)                     | 1.4/16GB
+     61 |   0.000149 |   0.6208 |  94.24% |  0.6838 |  92.92% | ✅ BEST                     | 1.4/16GB
+     62 |   0.000147 |   0.6313 |  94.18% |  0.6645 |  92.01% | (1/18)                     | 1.4/16GB
+     63 |   0.000144 |   0.6111 |  94.44% |  0.6281 |  93.73% | ✅ BEST                     | 1.4/16GB
+     64 |   0.000142 |   0.6721 |  93.32% |  0.7528 |  90.55% | (1/18)                     | 1.4/16GB
+     65 |   0.000140 |   0.6296 |  93.94% |  0.6780 |  91.37% | (2/18)                     | 1.4/16GB
+     66 |   0.000137 |   0.6103 |  94.37% |  0.6444 |  93.91% | ✅ BEST                     | 1.4/16GB
+     67 |   0.000135 |   0.6048 |  94.57% |  0.6729 |  91.83% | (1/18)                     | 1.4/16GB
+     68 |   0.000132 |   0.5520 |  96.16% |  0.6859 |  92.19% | (2/18)                     | 1.4/16GB
+     69 |   0.000130 |   0.6260 |  92.99% |  0.6897 |  91.28% | (3/18)                     | 1.4/16GB
+     70 |   0.000127 |   0.4937 |  98.07% |  0.6516 |  93.55% | (4/18)                     | 1.4/16GB
+     71 |   0.000125 |   0.5571 |  96.42% |  0.6309 |  93.64% | (5/18)                     | 1.4/16GB
+     72 |   0.000122 |   0.6033 |  94.66% |  0.6078 |  93.46% | (6/18)                     | 1.4/16GB
+     73 |   0.000119 |   0.4792 |  98.43% |  0.6268 |  93.46% | (7/18)                     | 1.4/16GB
+     74 |   0.000117 |   0.6402 |  92.94% |  0.6273 |  94.28% | ✅ BEST                     | 1.4/16GB
+     75 |   0.000114 |   0.6070 |  94.04% |  0.6378 |  93.64% | (1/18)                     | 1.4/16GB
+     76 |   0.000112 |   0.6264 |  93.91% |  0.6308 |  93.28% | (2/18)                     | 1.4/16GB
+     77 |   0.000109 |   0.5422 |  96.17% |  0.6045 |  94.55% | ✅ BEST                     | 1.4/16GB
+     78 |   0.000106 |   0.5317 |  96.52% |  0.6347 |  93.91% | (1/18)                     | 1.4/16GB
+     79 |   0.000104 |   0.5817 |  95.22% |  0.6350 |  93.37% | (2/18)                     | 1.4/16GB
+     80 |   0.000101 |   0.5678 |  95.48% |  0.6135 |  94.37% | (3/18)                     | 1.4/16GB
+     81 |   0.000098 |   0.5737 |  95.65% |  0.6022 |  94.64% | ✅ BEST                     | 1.4/16GB
+     82 |   0.000096 |   0.5883 |  94.59% |  0.6092 |  94.73% | ✅ BEST                     | 1.4/16GB
+     83 |   0.000093 |   0.5638 |  96.09% |  0.6417 |  94.28% | (1/18)                     | 1.4/16GB
+     84 |   0.000091 |   0.6158 |  94.02% |  0.6318 |  93.82% | (2/18)                     | 1.4/16GB
+     85 |   0.000088 |   0.5636 |  95.33% |  0.5997 |  94.46% | (3/18)                     | 1.4/16GB
+     86 |   0.000085 |   0.5811 |  94.73% |  0.6272 |  94.64% | (4/18)                     | 1.4/16GB
+     87 |   0.000083 |   0.6348 |  93.46% |  0.6075 |  94.19% | (5/18)                     | 1.4/16GB
+     88 |   0.000080 |   0.5127 |  97.16% |  0.6101 |  94.37% | (6/18)                     | 1.4/16GB
+     89 |   0.000078 |   0.5862 |  95.43% |  0.5879 |  94.55% | (7/18)                     | 1.4/16GB
+     90 |   0.000075 |   0.5013 |  97.39% |  0.6026 |  94.19% | (8/18)                     | 1.4/16GB
+     91 |   0.000072 |   0.5814 |  94.79% |  0.6150 |  93.91% | (9/18)                     | 1.4/16GB
+     92 |   0.000070 |   0.5828 |  95.04% |  0.6304 |  94.55% | (10/18)                    | 1.4/16GB
+     93 |   0.000067 |   0.6250 |  93.12% |  0.6179 |  93.91% | (11/18)                    | 1.4/16GB
+     94 |   0.000065 |   0.5836 |  94.94% |  0.6002 |  94.64% | (12/18)                    | 1.4/16GB
+     95 |   0.000062 |   0.6029 |  93.83% |  0.6073 |  95.10% | ✅ BEST                     | 1.4/16GB
+     96 |   0.000060 |   0.5350 |  96.34% |  0.6095 |  94.10% | (1/18)                     | 1.4/16GB
+     97 |   0.000058 |   0.5959 |  93.91% |  0.5821 |  95.28% | ✅ BEST                     | 1.4/16GB
+     98 |   0.000055 |   0.6261 |  92.83% |  0.6091 |  94.64% | (1/18)                     | 1.4/16GB
+     99 |   0.000053 |   0.5193 |  96.67% |  0.6136 |  94.01% | (2/18)                     | 1.4/16GB
+    100 |   0.000051 |   0.5728 |  94.31% |  0.6104 |  94.73% | (3/18)                     | 1.4/16GB
+    101 |   0.000048 |   0.5843 |  94.66% |  0.5936 |  94.91% | (4/18)                     | 1.4/16GB
+    102 |   0.000046 |   0.6573 |  92.23% |  0.5867 |  94.82% | (5/18)                     | 1.4/16GB
+    103 |   0.000044 |   0.5682 |  95.38% |  0.5917 |  94.64% | (6/18)                     | 1.4/16GB
+    104 |   0.000042 |   0.6370 |  92.42% |  0.6040 |  94.19% | (7/18)                     | 1.4/16GB
+    105 |   0.000040 |   0.5903 |  94.49% |  0.5914 |  95.10% | (8/18)                     | 1.4/16GB
+    106 |   0.000037 |   0.5712 |  95.08% |  0.5892 |  95.19% | (9/18)                     | 1.4/16GB
+    107 |   0.000035 |   0.6284 |  92.91% |  0.6030 |  95.46% | ✅ BEST                     | 1.4/16GB
+    108 |   0.000033 |   0.6315 |  92.76% |  0.6012 |  95.19% | (1/18)                     | 1.4/16GB
+    109 |   0.000031 |   0.5479 |  94.84% |  0.5985 |  94.82% | (2/18)                     | 1.4/16GB
+    110 |   0.000030 |   0.5711 |  94.43% |  0.5899 |  95.19% | (3/18)                     | 1.4/16GB
+    111 |   0.000028 |   0.5857 |  94.25% |  0.5923 |  95.10% | (4/18)                     | 1.4/16GB
+    112 |   0.000026 |   0.5766 |  94.48% |  0.5787 |  95.46% | (5/18)                     | 1.4/16GB
+    113 |   0.000024 |   0.5992 |  94.14% |  0.5779 |  95.37% | (6/18)                     | 1.4/16GB
+    114 |   0.000022 |   0.5157 |  97.25% |  0.6024 |  94.73% | (7/18)                     | 1.4/16GB
+    115 |   0.000021 |   0.4882 |  97.40% |  0.5956 |  95.64% | ✅ BEST                     | 1.4/16GB
+    116 |   0.000019 |   0.5889 |  93.84% |  0.5893 |  95.73% | ✅ BEST                     | 1.4/16GB
+    117 |   0.000018 |   0.5586 |  94.97% |  0.5856 |  95.55% | (1/18)                     | 1.4/16GB
+    118 |   0.000016 |   0.5704 |  95.00% |  0.5843 |  95.55% | (2/18)                     | 1.4/16GB
+    119 |   0.000015 |   0.5285 |  95.86% |  0.5877 |  95.64% | (3/18)                     | 1.4/16GB
+    120 |   0.000014 |   0.5501 |  95.63% |  0.5840 |  95.82% | ✅ BEST                     | 1.4/16GB
+    121 |   0.000012 |   0.5871 |  94.08% |  0.5824 |  95.19% | (1/18)                     | 1.4/16GB
+    122 |   0.000011 |   0.5364 |  95.22% |  0.5804 |  95.46% | (2/18)                     | 1.4/16GB
+    123 |   0.000010 |   0.5762 |  94.04% |  0.5823 |  95.37% | (3/18)                     | 1.4/16GB
+    124 |   0.000009 |   0.6051 |  93.61% |  0.5800 |  95.28% | (4/18)                     | 1.4/16GB
+    125 |   0.000008 |   0.5545 |  95.02% |  0.5793 |  95.37% | (5/18)                     | 1.4/16GB
+    126 |   0.000007 |   0.5212 |  96.57% |  0.5791 |  95.37% | (6/18)                     | 1.4/16GB
+    127 |   0.000006 |   0.5686 |  94.15% |  0.5793 |  95.46% | (7/18)                     | 1.4/16GB
+    128 |   0.000005 |   0.6068 |  93.28% |  0.5771 |  95.28% | (8/18)                     | 1.4/16GB
+    129 |   0.000004 |   0.6148 |  93.46% |  0.5798 |  95.37% | (9/18)                     | 1.4/16GB
+    130 |   0.000003 |   0.5726 |  94.71% |  0.5832 |  95.37% | (10/18)                    | 1.4/16GB
+    131 |   0.000003 |   0.5186 |  96.38% |  0.5851 |  95.46% | (11/18)                    | 1.4/16GB
+    132 |   0.000002 |   0.5488 |  95.10% |  0.5850 |  95.46% | (12/18)                    | 1.4/16GB
+    133 |   0.000002 |   0.5848 |  93.35% |  0.5858 |  95.46% | (13/18)                    | 1.4/16GB
+    134 |   0.000001 |   0.5585 |  95.61% |  0.5862 |  95.46% | (14/18)                    | 1.4/16GB
+    135 |   0.000001 |   0.5701 |  95.24% |  0.5873 |  95.46% | (15/18)                    | 1.4/16GB
+    136 |   0.000001 |   0.5218 |  96.63% |  0.5872 |  95.46% | (16/18)                    | 1.4/16GB
+    137 |   0.000000 |   0.5798 |  93.89% |  0.5884 |  95.55% | (17/18)                    | 1.4/16GB
+    138 |   0.000000 |   0.5694 |  94.69% |  0.5879 |  95.37% | (18/18)                    | 1.4/16GB
+
+⏹ Early stop at epoch 138. Best val: 95.82%
+────────────────────────────────────────────────────────────────────────────────────────────────────
+Training complete. Best validation accuracy: 95.82%
+
+=================================================================
+  Validation Results
+=================================================================
+  Accuracy:     95.82%
+  Weighted F1:  0.9575
+  Macro F1:     0.9498  ← fairest for imbalanced data
+  MCC:          0.9559  ← robust to class imbalance
+
+                                       precision    recall  f1-score   support
+
+         bladder urothelial carcinoma      0.982     0.900     0.939        60
+             brain lower grade glioma      0.987     1.000     0.993        76
+            breast invasive carcinoma      0.980     0.990     0.985        97
+       cervical & endocervical cancer      0.902     0.902     0.902        41
+                 colon adenocarcinoma      0.952     0.976     0.964        41
+                 esophageal carcinoma      0.762     0.593     0.667        27
+  head & neck squamous cell carcinoma      0.943     0.904     0.923        73
+          kidney clear cell carcinoma      1.000     1.000     1.000        39
+      kidney papillary cell carcinoma      1.000     0.974     0.987        39
+       liver hepatocellular carcinoma      0.981     0.981     0.981        52
+                  lung adenocarcinoma      0.957     1.000     0.978        67
+         lung squamous cell carcinoma      0.941     0.923     0.932        52
+            pancreatic adenocarcinoma      1.000     0.920     0.958        25
+     pheochromocytoma & paraganglioma      0.923     1.000     0.960        24
+              prostate adenocarcinoma      1.000     1.000     1.000        73
+                              sarcoma      0.944     0.971     0.958        35
+              skin cutaneous melanoma      1.000     0.981     0.991        54
+               stomach adenocarcinoma      0.836     0.927     0.879        55
+           testicular germ cell tumor      1.000     1.000     1.000        22
+                              thymoma      0.900     1.000     0.947        18
+                    thyroid carcinoma      1.000     1.000     1.000        72
+uterine corpus endometrioid carcinoma      0.934     0.966     0.950        59
+
+                             accuracy                          0.958      1101
+                            macro avg      0.951     0.950     0.950      1101
+                         weighted avg      0.958     0.958     0.958      1101
+
+
+=================================================================
+  Test (held-out) Results
+=================================================================
+  Accuracy:     96.01%
+  Weighted F1:  0.9597
+  Macro F1:     0.9520  ← fairest for imbalanced data
+  MCC:          0.9579  ← robust to class imbalance
+
+                                       precision    recall  f1-score   support
+
+         bladder urothelial carcinoma      1.000     0.885     0.939        61
+             brain lower grade glioma      1.000     0.987     0.993        76
+            breast invasive carcinoma      0.990     1.000     0.995        97
+       cervical & endocervical cancer      0.925     0.881     0.902        42
+                 colon adenocarcinoma      0.930     0.976     0.952        41
+                 esophageal carcinoma      0.720     0.667     0.692        27
+  head & neck squamous cell carcinoma      0.960     0.973     0.966        74
+          kidney clear cell carcinoma      1.000     0.921     0.959        38
+      kidney papillary cell carcinoma      0.951     1.000     0.975        39
+       liver hepatocellular carcinoma      0.981     1.000     0.990        52
+                  lung adenocarcinoma      0.918     1.000     0.957        67
+         lung squamous cell carcinoma      0.980     0.906     0.941        53
+            pancreatic adenocarcinoma      0.960     0.960     0.960        25
+     pheochromocytoma & paraganglioma      0.923     1.000     0.960        24
+              prostate adenocarcinoma      1.000     1.000     1.000        73
+                              sarcoma      0.971     1.000     0.986        34
+              skin cutaneous melanoma      1.000     1.000     1.000        54
+               stomach adenocarcinoma      0.821     0.836     0.829        55
+           testicular germ cell tumor      1.000     1.000     1.000        21
+                              thymoma      1.000     0.941     0.970        17
+                    thyroid carcinoma      1.000     1.000     1.000        72
+uterine corpus endometrioid carcinoma      0.952     1.000     0.976        60
+
+                             accuracy                          0.960      1102
+                            macro avg      0.954     0.951     0.952      1102
+                         weighted avg      0.961     0.960     0.960      1102
+
+
+Classes below 85% accuracy: ['esophageal carcinoma']
+========================================================================
+  FINAL RESULTS — OncoBridge-MMCAT v7  [E4 arm: fusion_mlp, seed 42]
+========================================================================
+  Modalities:     mRNA + CNV + Mutation + Methylation (4-way)
+  Gene counts:    {'mrna': 8011, 'cnv': 3500, 'mut': 2500, 'meth': 6000}
+  Classes:        22
+  Parameters:     82,724,401
+  Architecture:   embed=384 | enc_layers=6 | cross_attn=4 | 4 modalities
+
+  Val Accuracy:   95.82%
+  Val Weighted F1:0.9575
+  Val Macro F1:   0.9498
+  Val MCC:        0.9559
+  Test Accuracy:  96.01%
+  Test Macro F1:  0.9520
+
+  Benchmark comparison:
+  ───────────────────────────────────────────────────────────────────
+  Model                Acc       Classes  Modalities  Notes
+  ───────────────────────────────────────────────────────────────────
+  OncoBridge v7 (ours)  95.82%   22       4          This run
+  OncoBridge v3       91.94%   22       3          Best 3-mod result
+  OncoBridge v4       89.24%   31       3          Focal hurt CE
+  OncoBridge v5       83.95%   31       3          Overengineered
+  T-GEM               94.92%   33       1 (mRNA)   10,340 samples
+  Pathformer (F1)     ~0.73    survival 3          KEGG pathways
+  ───────────────────────────────────────────────────────────────────
+
+  Key v7 improvements over all prior versions:
+  ✅ Mutation NOT scaled (binary 0/1 — StandardScaler was destroying this)
+  ✅ Methylation NOT scaled (beta values [0,1] — already bounded)
+  ✅ CNV uses MaxAbsScaler (preserves 0 = normal diploid)
+  ✅ 4th modality: DNA methylation (epigenetic silencing signal)
+  ✅ Gene importance gate: init=1.5, learnable (unchanged from the main run)
+  ⚠ E5 CONTROL: cross-modal attention REMOVED, fusion = mlp
+  ✅ Auto-k gene selection (principled, not arbitrary number)
+  ✅ OneCycleLR retained (proven in v3, CosineRestarts failed in v5)
+  ✅ CE + class weights retained (proven in v3, focal failed in v4)
+  ✅ Mixup prob=0.5 retained (v3 proven)
+
+  Next step: Drug Response Prediction
+  → Use trained encoder weights as Patient Module
+  → Add Drug Module (GNN on SMILES from GDSC/CCLE)
+  → Concatenate [patient_vec | drug_vec] → IC50 regression
+========================================================================
+{
+  "arm": "fusion_mlp",
+  "fusion_mode": "mlp",
+  "num_cross_layers": 0,
+  "use_gene_gate": true,
+  "full_model_params_reference": 82719813,
+  "seed": 42,
+  "split_mode": "70/15/15 stratified, random_state=SEED",
+  "n_classes": 22,
+  "n_train": 5138,
+  "n_val": 1101,
+  "n_test": 1102,
+  "epochs_run": 138,
+  "epochs_max": 140,
+  "trainable_params": 82724401,
+  "best_val_acc": 95.8219800181653,
+  "val": {
+    "accuracy": 95.8219800181653,
+    "weighted_f1": 0.9575234644956884,
+    "macro_f1": 0.9497538151688688,
+    "mcc": 0.9559323739940307
+  },
+  "test": {
+    "accuracy": 96.00725952813067,
+    "weighted_f1": 0.959690255812908,
+    "macro_f1": 0.9519678529088013,
+    "mcc": 0.9578834962226426
+  }
+}
+
+Saved e5_test_predictions_fusion_mlp_seed42.npz and e5_per_class_test_fusion_mlp_seed42.csv
+
+Files written:
+   confusion_matrix_v7.png
+   e5_metrics_fusion_mlp_seed42.json
+   e5_per_class_test_fusion_mlp_seed42.csv
+   e5_test_predictions_fusion_mlp_seed42.npz
+   e5_val_predictions_fusion_mlp_seed42.npz
+   learning_curves_v7.png
+   per_class_accuracy_v7.png
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 628115 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 543505 bytes to __results__.html

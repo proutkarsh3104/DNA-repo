@@ -1,0 +1,6 @@
+full acc 95.82577132486388 uniform acc 95.6442831215971 n 1102
+average label order matches readout CSV: True | acc 96.09800362976407
+  McNemar vs full model: full-only-correct 15, arm-only-correct 18, exact p = 0.7283
+mlp label order matches readout CSV: True | acc 96.00725952813067
+  McNemar vs full model: full-only-correct 16, arm-only-correct 18, exact p = 0.8642
+uniform-gate forcing: learned-only-correct 2 uniform-only-correct 0 exact p = 0.5

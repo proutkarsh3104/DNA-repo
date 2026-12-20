@@ -1,0 +1,188 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+E5 FUSION READOUT — published architecture, no training, CPU only
+Primary device: cpu
+DataParallel: False (0 GPUs)
+Effective batch: 64 × 8 = 512
+Target: >94% accuracy (beat T-GEM 94.92%)
+Loading 4 modalities from parquet...
+  mRNA:        (7912, 15816) | RAM: 0.50 GB
+  CNV:         (7912, 15816)  | RAM: 0.13 GB
+  Mutation:    (7912, 15816)  | RAM: 0.13 GB
+  Methylation: (7912, 15816) | RAM: 0.50 GB
+  Labels:      (7912, 1)
+  Loaded in 13.8s
+
+Classes: 32
+Class distribution:
+   0. adrenocortical cancer                         n=  76  ███
+   1. bladder urothelial carcinoma                  n= 402  ████████████████
+   2. brain lower grade glioma                      n= 506  ████████████████████
+   3. breast invasive carcinoma                     n= 646  █████████████████████████
+   4. cervical & endocervical cancer                n= 275  ███████████
+   5. cholangiocarcinoma                            n=  36  █
+   6. colon adenocarcinoma                          n= 273  ██████████
+   7. diffuse large b-cell lymphoma                 n=  37  █
+   8. esophageal carcinoma                          n= 181  ███████
+   9. glioblastoma multiforme                       n=  47  █
+  10. head & neck squamous cell carcinoma           n= 488  ███████████████████
+  11. kidney chromophobe                            n=  65  ██
+  12. kidney clear cell carcinoma                   n= 255  ██████████
+  13. kidney papillary cell carcinoma               n= 260  ██████████
+  14. liver hepatocellular carcinoma                n= 348  █████████████
+  15. lung adenocarcinoma                           n= 446  █████████████████
+  16. lung squamous cell carcinoma                  n= 351  ██████████████
+  17. mesothelioma                                  n=  81  ███
+  18. ovarian serous cystadenocarcinoma             n=   9  █
+  19. pancreatic adenocarcinoma                     n= 168  ██████
+  20. pheochromocytoma & paraganglioma              n= 161  ██████
+  21. prostate adenocarcinoma                       n= 485  ███████████████████
+  22. rectum adenocarcinoma                         n=  84  ███
+  23. sarcoma                                       n= 230  █████████
+  24. skin cutaneous melanoma                       n= 361  ██████████████
+  25. stomach adenocarcinoma                        n= 367  ██████████████
+  26. testicular germ cell tumor                    n= 144  █████
+  27. thymoma                                       n= 118  ████
+  28. thyroid carcinoma                             n= 480  ███████████████████
+  29. uterine carcinosarcoma                        n=  56  ██
+  30. uterine corpus endometrioid carcinoma         n= 396  ███████████████
+  31. uveal melanoma                                n=  80  ███
+Kept 22 classes (>=100 samples). Dropped: ['adrenocortical cancer', 'cholangiocarcinoma', 'diffuse large b-cell lymphoma', 'glioblastoma multiforme', 'kidney chromophobe', 'mesothelioma', 'ovarian serous cystadenocarcinoma', 'rectum adenocarcinoma', 'uterine carcinosarcoma', 'uveal melanoma']
+Total samples: 7341
+Split: Train=5138 | Val=1101 | Test=1102
+=== Gene Selection (variance coverage=88%) ===
+  [mrna] auto-k=8011 → capped at 8011 | var range: 1.4596–24.5800 | StandardScaler
+  [cnv ] auto-k=13429 → capped at 3500 | var range: 0.3971–0.6839 | MaxAbsScaler (preserves 0)
+  [mut ] auto-k=10015 → capped at 2500 | var range: 0.0157–0.2299 | NO SCALING (biologically correct for this modality)
+  [meth] auto-k=7516 → capped at 6000 | var range: 0.0075–0.0745 | NO SCALING (biologically correct for this modality)
+
+Selected genes: {'mrna': 8011, 'cnv': 3500, 'mut': 2500, 'meth': 6000}
+Total features: 20,011
+
+Class weights: 0.517 – 2.814
+Heaviest (rarest): thymoma (w=2.81)
+Train batches: 80 | Val batches: 18
+Effective batch size: 64 × 8 = 512
+
+Model: OncoBridgeMMCAT v7
+  Parameters:    82,719,813
+  embed_dim:     384
+  encoder layers: 6 per modality
+  cross-attn:    4 layers
+  classifier in: 1920 (5×E = 4 CLS + 1 fused)
+  fusion mode:   gated (E5 control arm)
+  fusion params: 6,148
+  REFERENCE — full model (4 cross-attn layers + gated fusion): 82,719,813 params
+  difference from the full model: +0
+  Gene counts:   mRNA=8011 | CNV=3500 | Mut=2500 | Meth=6000
+checkpoint candidates: ['/kaggle/input/models/proutkarshtiwari/oncobridgev7-95-74acc/pytorch/default/1/oncobridge_v7_best.pt']
+using /kaggle/input/models/proutkarshtiwari/oncobridgev7-95-74acc/pytorch/default/1/oncobridge_v7_best.pt (331 MB)
+  mrna  checkpoint  8011 genes | this notebook selected  8011
+  cnv   checkpoint  3500 genes | this notebook selected  3500
+  mut   checkpoint  2500 genes | this notebook selected  2500
+  meth  checkpoint  6000 genes | this notebook selected  6000
+
+checkpoint loaded, strict=True, every tensor matched
+parameters: 82,719,813
+  batch 1/18 | 64/1102 samples | 62s elapsed | ~1012s left
+  batch 2/18 | 128/1102 samples | 125s elapsed | ~949s left
+  batch 3/18 | 192/1102 samples | 187s elapsed | ~885s left
+  batch 4/18 | 256/1102 samples | 249s elapsed | ~821s left
+  batch 5/18 | 320/1102 samples | 311s elapsed | ~759s left
+  batch 6/18 | 384/1102 samples | 372s elapsed | ~696s left
+  batch 7/18 | 448/1102 samples | 434s elapsed | ~634s left
+  batch 8/18 | 512/1102 samples | 497s elapsed | ~572s left
+  batch 9/18 | 576/1102 samples | 559s elapsed | ~510s left
+  batch 10/18 | 640/1102 samples | 621s elapsed | ~448s left
+  batch 11/18 | 704/1102 samples | 683s elapsed | ~386s left
+  batch 12/18 | 768/1102 samples | 745s elapsed | ~324s left
+  batch 13/18 | 832/1102 samples | 807s elapsed | ~262s left
+  batch 14/18 | 896/1102 samples | 869s elapsed | ~200s left
+  batch 15/18 | 960/1102 samples | 931s elapsed | ~138s left
+  batch 16/18 | 1024/1102 samples | 993s elapsed | ~76s left
+  batch 17/18 | 1088/1102 samples | 1055s elapsed | ~14s left
+  batch 18/18 | 1102/1102 samples | 1067s elapsed | ~0s left
+
+done in 1067s | gates (1102, 4) | logits (1102, 22)
+========================================================================
+  FORCING THE FUSION WEIGHTS TO A UNIFORM 0.25, SAME TRAINED MODEL
+========================================================================
+  test accuracy, learned weights : 95.83%   macro F1 0.9496
+  test accuracy, uniform weights : 95.64%   macro F1 0.9472
+  predictions identical on       : 99.73% of the 1,102 test patients
+  difference                     : +0.18 points
+  NOTE: the model was TRAINED with the learned weighting; this measures whether the
+  weighting matters at inference, not what training without it would give. The two
+  E5 control arms answer that.
+
+========================================================================
+  FUSION WEIGHTS ACROSS THE 1,102 TEST PATIENTS (uniform would be 0.2500)
+========================================================================
+  mrna  mean 0.2904  sd 0.4491  range [0.0000, 1.0000]  5-95% [0.0000, 1.0000]
+  cnv   mean 0.2035  sd 0.3947  range [0.0000, 1.0000]  5-95% [0.0000, 1.0000]
+  mut   mean 0.1735  sd 0.3772  range [0.0000, 1.0000]  5-95% [0.0000, 1.0000]
+  meth  mean 0.3326  sd 0.4626  range [0.0000, 1.0000]  5-95% [0.0000, 1.0000]
+
+  normalised entropy of the four weights: mean 0.0247 (1.0 = perfectly uniform, 0 = one modality takes everything), range [0.0000, 0.9667]
+
+========================================================================
+  MEAN FUSION WEIGHT BY CANCER TYPE
+========================================================================
+                                         mrna     cnv     mut    meth
+cancer_type                                                          
+bladder urothelial carcinoma           0.9819  0.0150  0.0009  0.0021
+brain lower grade glioma               0.0050  0.0039  0.0029  0.9882
+breast invasive carcinoma              0.0105  0.0000  0.0000  0.9895
+cervical & endocervical cancer         0.1131  0.0702  0.0239  0.7928
+colon adenocarcinoma                   0.0589  0.0011  0.9356  0.0043
+esophageal carcinoma                   0.9927  0.0000  0.0000  0.0073
+head & neck squamous cell carcinoma    0.9919  0.0000  0.0000  0.0081
+kidney clear cell carcinoma            0.0264  0.0400  0.0004  0.9332
+kidney papillary cell carcinoma        0.0001  0.9903  0.0000  0.0096
+liver hepatocellular carcinoma         0.0004  0.0002  0.9840  0.0153
+lung adenocarcinoma                    0.0002  0.0000  0.0000  0.9998
+lung squamous cell carcinoma           0.9464  0.0144  0.0000  0.0392
+pancreatic adenocarcinoma              0.0066  0.0011  0.1121  0.8801
+pheochromocytoma & paraganglioma       0.0000  0.0000  0.9979  0.0020
+prostate adenocarcinoma                0.0000  0.0000  1.0000  0.0000
+sarcoma                                0.9030  0.0931  0.0003  0.0036
+skin cutaneous melanoma                0.0032  0.9890  0.0000  0.0078
+stomach adenocarcinoma                 0.9597  0.0002  0.0105  0.0295
+testicular germ cell tumor             0.0000  0.0041  0.0000  0.9959
+thymoma                                0.9465  0.0050  0.0005  0.0480
+thyroid carcinoma                      0.0000  1.0000  0.0000  0.0000
+uterine corpus endometrioid carcinoma  0.0044  0.8394  0.0004  0.1558
+
+  Kruskal-Wallis, weight against cancer type:
+    mrna  H =   873.22  p = 2.617e-171  over 22 types
+    cnv   H =   862.88  p = 4.113e-169  over 22 types
+    mut   H =   854.30  p = 2.731e-167  over 22 types
+    meth  H =   896.56  p = 2.872e-176  over 22 types
+  A small p says the weights differ between cancer types. Whether that difference is
+  large enough to matter is the spread above, not the p-value.
+
+wrote fusion_gates_per_sample.csv, fusion_gates_by_cancer_type.csv, fusion_gate_summary.json
+saved fusion_gate_readout.png / .pdf
+
+Files written:
+   fusion_gate_readout.pdf
+   fusion_gate_readout.png
+   fusion_gate_summary.json
+   fusion_gates_by_cancer_type.csv
+   fusion_gates_per_sample.csv
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 73792 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 482249 bytes to __results__.html
