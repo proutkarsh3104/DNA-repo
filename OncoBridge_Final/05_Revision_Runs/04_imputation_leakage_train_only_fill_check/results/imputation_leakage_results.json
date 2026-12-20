@@ -1,0 +1,158 @@
+{
+  "split": {
+    "train": 5138,
+    "val": 1101,
+    "test": 1102,
+    "not_in_stage1": 571
+  },
+  "verification": {
+    "observed_max_abs_err": 0.0,
+    "gap_vs_allmean_max_abs_err": 0.0
+  },
+  "mrna_fill": {
+    "n_genes_final": 15816,
+    "n_genes_with_missing": 1330,
+    "n_missing_entries": 496127,
+    "n_entries": 125136192,
+    "pct_entries_changed": 0.39646963206296065,
+    "missing_by_partition": {
+      "train": 347522,
+      "val": 76192,
+      "test": 69722,
+      "not_in_stage1": 2691
+    },
+    "abs_delta_log2_quantiles": {
+      "p50": 0.015596263110637665,
+      "p90": 0.058619221299886726,
+      "p95": 0.07643747180700301,
+      "p99": 0.11945512056350731,
+      "p100": 0.22840404510498047
+    },
+    "abs_delta_sd_quantiles": {
+      "p50": 0.013267477693125402,
+      "p90": 0.030144616760942478,
+      "p95": 0.03601709454272369,
+      "p99": 0.062283355539150854,
+      "p100": 0.16852834406511966
+    },
+    "n_genes_above_sd_threshold": {
+      "0.01": 833,
+      "0.02": 393,
+      "0.05": 24,
+      "0.1": 4,
+      "0.2": 0
+    },
+    "worst_gene_in_sd": {
+      "gene": "ATP6V1G3",
+      "delta_log2": 0.10335123538970947,
+      "train_sd": 0.6132572889328003,
+      "delta_in_sd": 0.16852834406511966,
+      "n_missing": 804,
+      "missing_by_split": {
+        "train": 558,
+        "val": 121,
+        "test": 116,
+        "not_in_stage1": 9
+      }
+    },
+    "mean_abs_shift_sd_all_entries": 6.236195663482417e-05,
+    "mean_abs_shift_sd_changed_entries": 0.01572931483057973
+  },
+  "stage1_input_difference": {
+    "all": {
+      "n_entries": 58595862,
+      "pct_entries_diff_gt_1e-3_sd": 2.155041255302294,
+      "pct_entries_diff_gt_0.01_sd": 0.2533643075342078,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.00012124415661673993,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015638792887330055,
+      "pct_imputed_entries": 0.3863617536678614
+    },
+    "train": {
+      "n_entries": 41011516,
+      "pct_entries_diff_gt_1e-3_sd": 2.1567893271733722,
+      "pct_entries_diff_gt_0.01_sd": 0.25492595786997974,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.0001216016971739009,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015637390315532684,
+      "pct_imputed_entries": 0.388817618934155
+    },
+    "val": {
+      "n_entries": 8788182,
+      "pct_entries_diff_gt_1e-3_sd": 2.1655787283422216,
+      "pct_entries_diff_gt_0.01_sd": 0.2620337175538695,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.0001233513030456379,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015641191974282265,
+      "pct_imputed_entries": 0.40037859935081
+    },
+    "test": {
+      "n_entries": 8796164,
+      "pct_entries_diff_gt_1e-3_sd": 2.136363078269118,
+      "pct_entries_diff_gt_0.01_sd": 0.23742167608516623,
+      "pct_entries_diff_gt_0.1_sd": 0.0,
+      "mean_abs_diff_sd": 0.00011747117969207466,
+      "max_abs_diff_sd": 0.09995760768651962,
+      "mean_abs_diff_sd_at_imputed": 0.015643179416656494,
+      "pct_imputed_entries": 0.36090732278297677
+    }
+  },
+  "meth_fill": {
+    "fill_rule": "per-probe median across all samples in the raw file (section 6), before gene averaging",
+    "probes_scanned": 396065,
+    "probes_kept": 344034,
+    "probes_with_missing": 110406,
+    "abs_delta_beta_probe_quantiles": {
+      "p50": 0.0012520000000000309,
+      "p90": 0.018118500000000065,
+      "p95": 0.027467250000000012,
+      "p99": 0.04760974999999992,
+      "p100": 0.18381450000000002
+    },
+    "abs_delta_sd_probe_quantiles": {
+      "p50": 0.017436203100343592,
+      "p90": 0.08879199701529698,
+      "p95": 0.12527809293081885,
+      "p99": 0.19602914948808506,
+      "p100": 0.5808829734909884
+    },
+    "final_entries_changed": 1437757,
+    "final_entries": 125136192,
+    "pct_final_entries_changed": 1.1489537735014344,
+    "abs_change_beta_changed_quantiles": {
+      "p50": 0.0001211093767778948,
+      "p90": 0.0008805000106804073,
+      "p95": 0.0015991101972758724,
+      "p99": 0.004897857550531626,
+      "p100": 0.0361500009894371
+    },
+    "abs_change_sd_changed_quantiles": {
+      "p50": 0.0021231796126812696,
+      "p90": 0.014749827794730663,
+      "p95": 0.024376705288887024,
+      "p99": 0.05436728149652481,
+      "p100": 0.47119972109794617
+    },
+    "mean_abs_change_sd_all_entries": 6.773688801331446e-05
+  },
+  "meth_stage1_selection": {
+    "k_all": 6000,
+    "k_train": 6000,
+    "n_symmetric_diff": 0
+  },
+  "variance_filter_10pct": {
+    "n_common_rebuilt": 17574,
+    "n_nan_aligned": 1082242,
+    "keep_all": 15816,
+    "keep_train": 15816,
+    "n_swapped": 128,
+    "n_out": 64,
+    "n_in": 64,
+    "swapped_in_stage1_selection": 0,
+    "final_genes_reproduced": 15816
+  },
+  "runtime_min": 30.3213330467542
+}
