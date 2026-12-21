@@ -1,0 +1,3 @@
+arm,selection,phase2_epoch,pooled_PCC,avg_per_drug_PCC,avg_per_drug_SCC,avg_per_drug_AUROC,RMSE,R2,n_drugs
+full,pooled,2,0.9456,0.3097,0.2846,0.6218,0.866,0.8933,60
+full,drugpcc,27,0.9438,0.3498,0.3271,0.6361,0.8897,0.8874,60
