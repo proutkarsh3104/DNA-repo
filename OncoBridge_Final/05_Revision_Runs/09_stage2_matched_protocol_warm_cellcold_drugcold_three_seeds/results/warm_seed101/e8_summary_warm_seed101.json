@@ -1,0 +1,88 @@
+{
+  "arm": "partial",
+  "seed": 101,
+  "split_mode": "warm",
+  "early_stopping": false,
+  "epochs_phase1": 25,
+  "epochs_phase2": 30,
+  "checkpoint_path": "/kaggle/input/models/proutkarshtiwari/oncobridgev7-95-74acc/pytorch/default/1/oncobridge_v7_best.pt",
+  "params": {
+    "model_total": 86759200,
+    "model_trainable": 45139077,
+    "backbone_total": 80936879,
+    "backbone_trainable": 42596356
+  },
+  "phase1_selection": {
+    "pooled": {
+      "best_val": 0.9372898911158418,
+      "epoch": 13,
+      "val_metrics": {
+        "pearson": 0.9372898911158418,
+        "avg_drug_pearson": 0.34338159125971046,
+        "avg_drug_auroc": 0.6528356183163391,
+        "rmse": 0.9212697278468848,
+        "r2": 0.8746076181220379
+      }
+    },
+    "drugpcc": {
+      "best_val": 0.34338159125971046,
+      "epoch": 13,
+      "val_metrics": {
+        "pearson": 0.9372898911158418,
+        "avg_drug_pearson": 0.34338159125971046,
+        "avg_drug_auroc": 0.6528356183163391,
+        "rmse": 0.9212697278468848,
+        "r2": 0.8746076181220379
+      }
+    }
+  },
+  "phase2_selection": {
+    "pooled": {
+      "best_val": 0.9378663388397723,
+      "epoch": 9,
+      "val_metrics": {
+        "pearson": 0.9378663388397723,
+        "avg_drug_pearson": 0.36293044065552843,
+        "avg_drug_auroc": 0.6541579959257718,
+        "rmse": 0.9136448374465983,
+        "r2": 0.8766746491887374
+      }
+    },
+    "drugpcc": {
+      "best_val": 0.42742431353679833,
+      "epoch": 19,
+      "val_metrics": {
+        "pearson": 0.9357837500956094,
+        "avg_drug_pearson": 0.42742431353679833,
+        "avg_drug_auroc": 0.6845048818655436,
+        "rmse": 0.9248862062822364,
+        "r2": 0.8736212209675778
+      }
+    }
+  },
+  "elapsed_min": 102.4,
+  "test": {
+    "pooled": {
+      "pearson": 0.9447495004286801,
+      "spearman": 0.9177054347106889,
+      "rmse": 0.8870914094432077,
+      "r2": 0.8880269026087769,
+      "avg_drug_pearson": 0.3382925662319681,
+      "avg_drug_spearman": 0.3126759411432253,
+      "avg_drug_auroc": 0.6372688497554954,
+      "n_drugs_evaluated": 60,
+      "n_drugs_auroc_valid": 60
+    },
+    "drugpcc": {
+      "pearson": 0.9442578093123816,
+      "spearman": 0.9203078198818655,
+      "rmse": 0.8848094995473672,
+      "r2": 0.8886022297564189,
+      "avg_drug_pearson": 0.36906084525044996,
+      "avg_drug_spearman": 0.3450058820500308,
+      "avg_drug_auroc": 0.6521168695199671,
+      "n_drugs_evaluated": 60,
+      "n_drugs_auroc_valid": 60
+    }
+  }
+}
