@@ -1,0 +1,5 @@
+modality,n_genes,conv_tokens,genes_outside_last_window,unseen_variance_ranks_main_order,unseen_variance_ranks_this_run,position_vs_variance_rank_corr
+mrna,8011,501,3,"[8008, 8009, 8010]","[769, 3315, 6195]",-0.01031868093232479
+cnv,3500,219,4,"[3496, 3497, 3498, 3499]","[107, 371, 2574, 2808]",-0.016488593019476982
+mut,2500,157,0,[],[],-0.053798491551758656
+meth,6000,376,0,[],[],0.006812019244778313
