@@ -21,7 +21,7 @@ The two runs agree on correctness for all but 53 of the 1,102 test tumours: the 
 
 The 1.00-point drop is larger than the 0.48-point seed-to-seed SD from run 05, but a paired test cannot separate it from that spread, and 94.83% sits inside the three-split interval of 94.27 to 96.66. It is one run per arm. The largest per-class drops are head and neck squamous cell carcinoma (−6.8 points), stomach adenocarcinoma (−5.5) and kidney clear cell carcinoma (−5.3).
 
-The honest reading is that gene order is not what the convolution relies on: destroying the ordering entirely leaves accuracy within the range the model already shows across splits. It does not show that order is irrelevant, and a one-point drop that fails to reach significance on one seed is weak evidence in either direction.
+The honest reading is that performance is preserved to within roughly the seed-to-seed variation: destroying the gene ordering entirely leaves accuracy inside the range the model already shows across splits. That is not the same as saying the model is insensitive to order. The drop is a full point, larger than the 0.48-point seed SD, and the paired test is simply unable to separate it from noise on one run per arm, so no difference is established in either direction.
 
 ## Equation 3 and the padding
 The tokenising convolution uses kernel 16, stride 16 and padding 8, so its output length is ⌊G/16⌋ + 1 for G genes, not the ⌈G/16⌉ written in Equation 3. I checked the arithmetic against the table below. The two agree except where G is an exact multiple of 16.
