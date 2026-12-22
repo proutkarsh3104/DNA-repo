@@ -1,0 +1,3 @@
+arm,split,seed,selection,phase2_epoch,pooled_PCC,avg_per_drug_PCC,avg_per_drug_SCC,avg_per_drug_AUROC,RMSE,R2,n_drugs
+partial,cell_cold,42,pooled,6,0.938,0.2236,0.1976,0.5894,0.921,0.8777,71
+partial,cell_cold,42,drugpcc,6,0.938,0.2236,0.1976,0.5894,0.921,0.8777,71

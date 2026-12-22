@@ -1,0 +1,4 @@
+wrote stage2_matched_per_seed.csv, stage2_matched_mean_sd.csv, drugcold_selection_sensitivity.csv
+warm n=3 drugs=60 pooled 0.9449±0.0007 within-drug PCC 0.3906±0.0248 AUROC 0.6550±0.0279 RMSE 0.8832±0.0040
+cell_cold n=3 drugs=71 pooled 0.9359±0.0033 within-drug PCC 0.2290±0.0167 AUROC 0.6035±0.0125 RMSE 0.9368±0.0240
+drug_cold n=3 drugs=11 pooled 0.1379±0.0865 within-drug PCC 0.2455±0.0182 AUROC 0.6323±0.0104 RMSE 2.4662±0.0771

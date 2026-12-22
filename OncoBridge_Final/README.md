@@ -57,3 +57,4 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 | `06_fusion_ablation_average_and_mlp_seed42/` | Average and MLP fusion in place of the cross-modal attention layers, with a readout of what the published model's fusion weights hold |
 | `07_finetune_depth_frozen_partial_full_warm_seed42/` | How much of the transferred encoder Stage 2 adapts: frozen, partial and full fine-tuning on the warm split, with paired per-drug tests between the arms |
 | `08_gene_order_permutation_stage1_22class_seed42/` | Stage 1 retrained with each modality's gene columns shuffled, testing whether the strided convolution relies on gene order, plus the padding arithmetic behind Equation 3 |
+| `09_stage2_matched_protocol_warm_cellcold_drugcold_three_seeds/` | The Stage 2 results the manuscript reports: the partial fine-tuning recipe on one protocol across warm, cell-cold and drug-cold splits at three seeds each, plus a frozen-encoder cell-cold arm |
