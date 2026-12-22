@@ -1,0 +1,4 @@
+main accuracy 95.83%, permuted accuracy 94.83%
+main right / permuted wrong: 32; main wrong / permuted right: 21; net 11
+exact McNemar p = 0.1690
+patients whose predicted class differs at all: 61
