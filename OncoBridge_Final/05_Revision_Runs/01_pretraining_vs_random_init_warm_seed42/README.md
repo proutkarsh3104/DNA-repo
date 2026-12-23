@@ -1,5 +1,7 @@
 # Pretrained vs random-init Stage 2 control (warm split, seed 42)
 
+> **Superseded.** The matched rerun of this control, with full epoch budget and checkpoint selection on within-drug validation PCC, is [run 10](../10_pretraining_vs_random_init_matched_protocol_warm_seeds42_101_202/). It reverses the non-significant per-drug result below: within-drug PCC 0.2559 for random init against 0.391 ± 0.025 for pretrained (three seeds), with paired per-drug tests holding against each pretrained seed. This folder is kept as run on 2026-12-18; the pretrained arm here was selected at Stage 2 epoch 1 by the pooled-PCC rule.
+
 ## What the run was
 - Kaggle kernel `proutkarshtiwari/oncobridge-pretraining-control` (private), run 2026-12-18 on 2x Tesla T4, about 2.5 h in total.
 - Notebook: `notebook/oncobridge_pretraining_control.ipynb`, exactly as it ran.

@@ -49,7 +49,7 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 
 | Folder | What it is |
 |---|---|
-| `01_pretraining_vs_random_init_warm_seed42/` | Pretrained vs random-init Stage 2 control on the warm split (seed 42), built from `03_Stage2_Drug_Response/stage2_warm_split.ipynb` |
+| `01_pretraining_vs_random_init_warm_seed42/` | Pretrained vs random-init Stage 2 control on the warm split (seed 42), built from `03_Stage2_Drug_Response/stage2_warm_split.ipynb` (superseded by run 10) |
 | `02_data_checks_patient_independence_drugmean_baseline_missingness/` | CPU data checks C1, C2 and C3: patient-level independence of the Stage 1 splits, drug-mean and drug-only baselines for Stage 2, and per-modality missingness before imputation |
 | `03_gene_gate_control_stage1_22class_seed42/` | Stage 1 22-class control with the learned gene-importance gate replaced by identity (seed 42, matched split), answering whether the gate carries the reported accuracy |
 | `04_imputation_leakage_train_only_fill_check/` | How far the Stage 1 input moves when mRNA and methylation fills are computed on training samples only, the follow-up to the C3 missingness check |
@@ -58,3 +58,4 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 | `07_finetune_depth_frozen_partial_full_warm_seed42/` | How much of the transferred encoder Stage 2 adapts: frozen, partial and full fine-tuning on the warm split, with paired per-drug tests between the arms |
 | `08_gene_order_permutation_stage1_22class_seed42/` | Stage 1 retrained with each modality's gene columns shuffled, testing whether the strided convolution relies on gene order, plus the padding arithmetic behind Equation 3 |
 | `09_stage2_matched_protocol_warm_cellcold_drugcold_three_seeds/` | The Stage 2 results the manuscript reports: the partial fine-tuning recipe on one protocol across warm, cell-cold and drug-cold splits at three seeds each, plus a frozen-encoder cell-cold arm |
+| `10_pretraining_vs_random_init_matched_protocol_warm_seeds42_101_202/` | Matched rerun of the pretrained vs random-init control (supersedes run 01): the random-init warm arm, compared with the three pretrained warm seeds under the paper's Stage 2 protocol |
