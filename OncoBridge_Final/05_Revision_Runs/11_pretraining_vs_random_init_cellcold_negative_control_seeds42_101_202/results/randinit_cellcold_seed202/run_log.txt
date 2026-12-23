@@ -1,0 +1,370 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+✓ transformers  ✓ accelerate installed.
+
+Device: cuda | GPUs available: 2
+  GPU 0: Tesla T4 | 15.6 GB VRAM
+  GPU 1: Tesla T4 | 15.6 GB VRAM
+
+Seeding helpers defined.
+
+=================================================================
+  ★ SPLIT MODE    : CELL_COLD
+  ★ CKPT METRIC   : pearson
+  Train path      : /kaggle/input/datasets/proutkarshtiwari/smiles2-training-data/split_cc_tr.parquet
+  Effective batch : 256
+  ChemBERTa       : DeepChem/ChemBERTa-77M-MLM
+  Frozen layers   : first 6 transformer blocks
+  Morgan FP dim   : 1024
+  Rank loss wt    : 0.3 (drug-cold only)
+  S2 unfreeze     : last 2 modality enc layers (lr=5e-06)
+=================================================================
+
+  ★ E9 ARM        : RANDOM INIT
+  ★ DEPTH         : partial
+  ★ SEED          : 202
+  ★ EARLY STOP    : OFF (full 25 + 30 epochs)
+  ★ SELECTIONS    : ['pooled', 'drugpcc']
+  Stage 1 ckpt    : /kaggle/input/models/proutkarshtiwari/oncobridgev7-95-74acc/pytorch/default/1/oncobridge_v7_best.pt
+=================================================================
+
+══════════════════════════════════════════════════════════════════════
+  3. LOAD PROCESSED DATA
+══════════════════════════════════════════════════════════════════════
+Loaded omics in 2.0s
+mRNA (388, 8011) | CNV (388, 3500) | Mut (388, 2500) | Meth (388, 6000)
+Drugs: 74 | SMILES available: 74
+Morgan FP matrix : (74, 1024)  | Drug coverage : 74 / 74
+Omics RAM: 31 MB (pre-stacked)
+
+Loading SPLIT_MODE = "cell_cold" train/val/test splits...
+  [cell_cold] Train:   6,993 pairs
+  [cell_cold] Val:       833 pairs
+  [cell_cold] Test:    2,141 pairs  ← evaluation set
+
+Original parquet DFs freed from memory.
+
+══════════════════════════════════════════════════════════════════════
+  4. DATASET & DATALOADERS
+══════════════════════════════════════════════════════════════════════
+Loading ChemBERTa tokenizer: DeepChem/ChemBERTa-77M-MLM
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Tokenizer vocab size: 591
+Test identifiers captured: 2,141 rows, 78 cell lines, 74 drugs
+
+Sanity check (SPLIT_MODE = 'cell_cold'):
+  mRNA shape:        torch.Size([32, 8011])
+  input_ids shape:   torch.Size([32, 512])
+  morgan_fp shape:   torch.Size([32, 1024])
+  IC50 range:        [-5.71, 3.58]
+  Train batches:     218
+  Val   batches:     14
+  Test  batches:     34  ← evaluation set
+
+══════════════════════════════════════════════════════════════════════
+  5. MODEL ARCHITECTURE
+══════════════════════════════════════════════════════════════════════
+
+All model classes defined.
+Fusion: Drug(Q) × Patient(K,V) cross-attention
+[C5] DrugEncoder: ChemBERTa(CLS,192) + Morgan(FP,192) → fusion_proj(384)
+
+══════════════════════════════════════════════════════════════════════
+  7. TRAINING UTILITIES
+══════════════════════════════════════════════════════════════════════
+Training utilities defined.
+PRIMARY METRIC (warm/cell_cold): GlobalPCC   [C10]
+PRIMARY METRIC (drug_cold):      avg_drug_auroc   [C10]
+[C6] Pairwise ranking loss active for drug_cold training only.
+
+══════════════════════════════════════════════════════════════════════
+  7. ARM RUNNER DEFINED
+══════════════════════════════════════════════════════════════════════
+run_arm() defined - DEPTH = partial
+
+══════════════════════════════════════════════════════════════════════
+  8. RUNNING ARM: partial
+══════════════════════════════════════════════════════════════════════
+
+
+######################################################################
+#  E6 ARM: DEPTH = PARTIAL
+#  seed = 202 | split = cell_cold | early stopping OFF
+######################################################################
+RANDOM INIT: Stage 1 checkpoint NOT loaded.
+  Checkpoint that was skipped: /kaggle/input/models/proutkarshtiwari/oncobridgev7-95-74acc/pytorch/default/1/oncobridge_v7_best.pt
+  Backbone parameters at random initialisation: 82,719,813
+Backbone frozen.  Classifier replaced with nn.Identity().
+[transformers] [1mRobertaModel LOAD REPORT[0m from: DeepChem/ChemBERTa-77M-MLM
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.weight    | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.decoder.bias      | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+[transformers] [1mRobertaModel LOAD REPORT[0m from: DeepChem/ChemBERTa-77M-MLM
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.weight    | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.decoder.bias      | UNEXPECTED | 
+pooler.dense.bias         | MISSING    | 
+pooler.dense.weight       | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+  ChemBERTa: 3,427,440 total | 147,840 trainable (layers 6+)
+DataParallel across 2 GPUs.
+
+[phase 1] parameters
+  Model total      :   86,759,200
+  Model trainable  :    2,542,721  (2.9%)
+  Backbone total   :   80,936,879
+  Backbone trainabl:            0  (0.0%)
+
+Forward-pass sanity check...
+  Output shape: torch.Size([32, 1])  (expected [32, 1])  OK
+
+══════════════════════════════════════════════════════════════════════
+  PHASE 1 TRAINING (25 epochs, no early stop)  [mode: cell_cold | depth: partial]
+══════════════════════════════════════════════════════════════════════
+Steps/epoch : 55
+Trainable   : 2,542,721
+
+[P1 01/25]  TrLoss=4.5634  VlLoss=1.8286  PCC=0.8689  DrugPCC=0.1657  AUROC=0.5563  RMSE=1.3523  R2=0.7415  73s
+  * Best saved  pooled=0.8689  drugpcc=0.1657
+[P1 02/25]  TrLoss=1.5133  VlLoss=1.5693  PCC=0.8974  DrugPCC=0.1749  AUROC=0.5725  RMSE=1.2527  R2=0.7781  73s
+  * Best saved  pooled=0.8974  drugpcc=0.1749
+[P1 03/25]  TrLoss=1.2211  VlLoss=1.3799  PCC=0.9061  DrugPCC=0.1953  AUROC=0.5792  RMSE=1.1747  R2=0.8049  73s
+  * Best saved  pooled=0.9061  drugpcc=0.1953
+[P1 04/25]  TrLoss=1.1201  VlLoss=1.1835  PCC=0.9154  DrugPCC=0.1946  AUROC=0.5986  RMSE=1.0879  R2=0.8327  73s
+  * Best saved  pooled=0.9154
+[P1 05/25]  TrLoss=1.0859  VlLoss=1.1603  PCC=0.9177  DrugPCC=0.2276  AUROC=0.6121  RMSE=1.0772  R2=0.8360  73s
+  * Best saved  pooled=0.9177  drugpcc=0.2276
+[P1 06/25]  TrLoss=1.0364  VlLoss=1.2002  PCC=0.9133  DrugPCC=0.1857  AUROC=0.5911  RMSE=1.0955  R2=0.8303  73s
+[P1 07/25]  TrLoss=1.0240  VlLoss=1.1479  PCC=0.9154  DrugPCC=0.2162  AUROC=0.6042  RMSE=1.0714  R2=0.8377  73s
+[P1 08/25]  TrLoss=0.9994  VlLoss=1.2178  PCC=0.9158  DrugPCC=0.2185  AUROC=0.6057  RMSE=1.1036  R2=0.8278  73s
+[P1 09/25]  TrLoss=0.9904  VlLoss=1.1765  PCC=0.9174  DrugPCC=0.2526  AUROC=0.6252  RMSE=1.0846  R2=0.8337  73s
+  * Best saved  drugpcc=0.2526
+[P1 10/25]  TrLoss=0.9767  VlLoss=1.1293  PCC=0.9180  DrugPCC=0.2304  AUROC=0.6060  RMSE=1.0627  R2=0.8403  73s
+  * Best saved  pooled=0.9180
+[P1 11/25]  TrLoss=0.9793  VlLoss=1.1101  PCC=0.9190  DrugPCC=0.2462  AUROC=0.6119  RMSE=1.0536  R2=0.8431  73s
+  * Best saved  pooled=0.9190
+[P1 12/25]  TrLoss=0.9504  VlLoss=1.1213  PCC=0.9176  DrugPCC=0.2255  AUROC=0.6064  RMSE=1.0589  R2=0.8415  73s
+[P1 13/25]  TrLoss=0.9619  VlLoss=1.1276  PCC=0.9187  DrugPCC=0.2380  AUROC=0.6200  RMSE=1.0619  R2=0.8406  73s
+[P1 14/25]  TrLoss=0.9205  VlLoss=1.1438  PCC=0.9183  DrugPCC=0.2349  AUROC=0.6104  RMSE=1.0695  R2=0.8383  73s
+[P1 15/25]  TrLoss=0.9260  VlLoss=1.1389  PCC=0.9175  DrugPCC=0.2660  AUROC=0.6256  RMSE=1.0672  R2=0.8390  73s
+  * Best saved  drugpcc=0.2660
+[P1 16/25]  TrLoss=0.9071  VlLoss=1.1172  PCC=0.9184  DrugPCC=0.2749  AUROC=0.6141  RMSE=1.0570  R2=0.8421  73s
+  * Best saved  drugpcc=0.2749
+[P1 17/25]  TrLoss=0.9114  VlLoss=1.0919  PCC=0.9202  DrugPCC=0.2946  AUROC=0.6352  RMSE=1.0449  R2=0.8456  73s
+  * Best saved  pooled=0.9202  drugpcc=0.2946
+[P1 18/25]  TrLoss=0.8894  VlLoss=1.1132  PCC=0.9198  DrugPCC=0.2737  AUROC=0.6224  RMSE=1.0551  R2=0.8426  73s
+[P1 19/25]  TrLoss=0.8794  VlLoss=1.1057  PCC=0.9195  DrugPCC=0.2999  AUROC=0.6363  RMSE=1.0515  R2=0.8437  73s
+  * Best saved  drugpcc=0.2999
+[P1 20/25]  TrLoss=0.8811  VlLoss=1.0856  PCC=0.9209  DrugPCC=0.2962  AUROC=0.6380  RMSE=1.0419  R2=0.8465  73s
+  * Best saved  pooled=0.9209
+[P1 21/25]  TrLoss=0.8704  VlLoss=1.0853  PCC=0.9213  DrugPCC=0.2992  AUROC=0.6318  RMSE=1.0418  R2=0.8466  73s
+  * Best saved  pooled=0.9213
+[P1 22/25]  TrLoss=0.8459  VlLoss=1.0835  PCC=0.9210  DrugPCC=0.2917  AUROC=0.6350  RMSE=1.0409  R2=0.8468  73s
+[P1 23/25]  TrLoss=0.8451  VlLoss=1.0737  PCC=0.9217  DrugPCC=0.2980  AUROC=0.6330  RMSE=1.0362  R2=0.8482  73s
+  * Best saved  pooled=0.9217
+[P1 24/25]  TrLoss=0.8434  VlLoss=1.0837  PCC=0.9215  DrugPCC=0.2985  AUROC=0.6348  RMSE=1.0410  R2=0.8468  73s
+[P1 25/25]  TrLoss=0.8521  VlLoss=1.0761  PCC=0.9216  DrugPCC=0.2979  AUROC=0.6345  RMSE=1.0374  R2=0.8479  73s
+
+Phase 1 complete.  best pooled val PCC = 0.9217 (epoch 23)  |  best val per-drug PCC = 0.2999 (epoch 19)
+
+══════════════════════════════════════════════════════════════════════
+  PHASE 2 TRAINING (30 epochs, no early stop)  [mode: cell_cold | depth: partial]
+══════════════════════════════════════════════════════════════════════
+Loaded phase-1 checkpoint: /kaggle/working/e8_cell_cold_seed202_randinit_p1_pooled.pt
+DEPTH=partial: cross_layers + gated fusion + last 2 transformer layers and norm of each modality encoder.
+
+[phase 2 / partial] parameters
+  Model total      :   86,759,200
+  Model trainable  :   45,139,077  (52.0%)
+  Backbone total   :   80,936,879
+  Backbone trainabl:   42,596,356  (52.6%)
+  group regression_head  :     148,865 params  lr=1e-04
+  group drug_fusion      :   1,825,920 params  lr=1e-04
+  group backbone_cross   :  28,397,572 params  lr=5e-05
+  group chemberta        :     147,840 params  lr=2e-05
+  group drug_proj        :     420,096 params  lr=1e-04
+  group backbone_rest    :  14,198,784 params  lr=5e-06
+
+Total trainable phase 2 : 45,139,077
+
+[P2 01/30]  TrLoss=0.8672  VlLoss=1.1044  PCC=0.9194  DrugPCC=0.2676  AUROC=0.6190  RMSE=1.0509  R2=0.8439  110s
+  * Best saved  pooled=0.9194  drugpcc=0.2676
+[P2 02/30]  TrLoss=0.8686  VlLoss=1.1620  PCC=0.9169  DrugPCC=0.2446  AUROC=0.6266  RMSE=1.0780  R2=0.8357  109s
+[P2 03/30]  TrLoss=0.9105  VlLoss=1.0656  PCC=0.9219  DrugPCC=0.3111  AUROC=0.6366  RMSE=1.0323  R2=0.8493  110s
+  * Best saved  pooled=0.9219  drugpcc=0.3111
+[P2 04/30]  TrLoss=0.8920  VlLoss=1.0907  PCC=0.9211  DrugPCC=0.3252  AUROC=0.6460  RMSE=1.0444  R2=0.8458  109s
+  * Best saved  drugpcc=0.3252
+[P2 05/30]  TrLoss=0.9008  VlLoss=1.1094  PCC=0.9197  DrugPCC=0.2714  AUROC=0.6250  RMSE=1.0533  R2=0.8432  109s
+[P2 06/30]  TrLoss=0.8799  VlLoss=1.1678  PCC=0.9160  DrugPCC=0.2592  AUROC=0.6195  RMSE=1.0807  R2=0.8349  110s
+[P2 07/30]  TrLoss=0.8774  VlLoss=1.1053  PCC=0.9194  DrugPCC=0.2932  AUROC=0.6271  RMSE=1.0514  R2=0.8437  109s
+[P2 08/30]  TrLoss=0.8716  VlLoss=1.2280  PCC=0.9143  DrugPCC=0.2384  AUROC=0.6063  RMSE=1.1082  R2=0.8264  109s
+[P2 09/30]  TrLoss=0.8658  VlLoss=1.1209  PCC=0.9189  DrugPCC=0.2815  AUROC=0.6302  RMSE=1.0587  R2=0.8415  109s
+[P2 10/30]  TrLoss=0.8548  VlLoss=1.0786  PCC=0.9225  DrugPCC=0.3580  AUROC=0.6587  RMSE=1.0385  R2=0.8475  109s
+  * Best saved  pooled=0.9225  drugpcc=0.3580
+[P2 11/30]  TrLoss=0.8415  VlLoss=1.0570  PCC=0.9236  DrugPCC=0.3604  AUROC=0.6488  RMSE=1.0281  R2=0.8506  110s
+  * Best saved  pooled=0.9236  drugpcc=0.3604
+[P2 12/30]  TrLoss=0.8583  VlLoss=1.1651  PCC=0.9174  DrugPCC=0.2842  AUROC=0.6232  RMSE=1.0794  R2=0.8353  110s
+[P2 13/30]  TrLoss=0.8443  VlLoss=1.0412  PCC=0.9246  DrugPCC=0.3565  AUROC=0.6400  RMSE=1.0204  R2=0.8528  109s
+  * Best saved  pooled=0.9246
+[P2 14/30]  TrLoss=0.8096  VlLoss=1.1066  PCC=0.9197  DrugPCC=0.2754  AUROC=0.6064  RMSE=1.0519  R2=0.8436  110s
+[P2 15/30]  TrLoss=0.8182  VlLoss=1.0543  PCC=0.9239  DrugPCC=0.3374  AUROC=0.6343  RMSE=1.0268  R2=0.8509  109s
+[P2 16/30]  TrLoss=0.8106  VlLoss=1.0617  PCC=0.9229  DrugPCC=0.3447  AUROC=0.6350  RMSE=1.0304  R2=0.8499  109s
+[P2 17/30]  TrLoss=0.8031  VlLoss=1.0776  PCC=0.9216  DrugPCC=0.3189  AUROC=0.6288  RMSE=1.0381  R2=0.8477  109s
+[P2 18/30]  TrLoss=0.8006  VlLoss=1.0797  PCC=0.9218  DrugPCC=0.3300  AUROC=0.6423  RMSE=1.0391  R2=0.8474  109s
+[P2 19/30]  TrLoss=0.7973  VlLoss=1.0422  PCC=0.9239  DrugPCC=0.3438  AUROC=0.6519  RMSE=1.0209  R2=0.8527  110s
+[P2 20/30]  TrLoss=0.7712  VlLoss=1.0509  PCC=0.9231  DrugPCC=0.3432  AUROC=0.6421  RMSE=1.0251  R2=0.8514  109s
+[P2 21/30]  TrLoss=0.7538  VlLoss=1.0590  PCC=0.9224  DrugPCC=0.3575  AUROC=0.6534  RMSE=1.0291  R2=0.8503  109s
+[P2 22/30]  TrLoss=0.7593  VlLoss=1.0646  PCC=0.9225  DrugPCC=0.3309  AUROC=0.6411  RMSE=1.0318  R2=0.8495  109s
+[P2 23/30]  TrLoss=0.7426  VlLoss=1.0488  PCC=0.9236  DrugPCC=0.3386  AUROC=0.6469  RMSE=1.0241  R2=0.8517  109s
+[P2 24/30]  TrLoss=0.7338  VlLoss=1.0490  PCC=0.9239  DrugPCC=0.3366  AUROC=0.6473  RMSE=1.0242  R2=0.8517  110s
+[P2 25/30]  TrLoss=0.7522  VlLoss=1.0374  PCC=0.9245  DrugPCC=0.3430  AUROC=0.6509  RMSE=1.0186  R2=0.8533  109s
+[P2 26/30]  TrLoss=0.7393  VlLoss=1.0335  PCC=0.9249  DrugPCC=0.3502  AUROC=0.6562  RMSE=1.0166  R2=0.8539  109s
+  * Best saved  pooled=0.9249
+[P2 27/30]  TrLoss=0.7292  VlLoss=1.0390  PCC=0.9245  DrugPCC=0.3466  AUROC=0.6452  RMSE=1.0193  R2=0.8531  109s
+[P2 28/30]  TrLoss=0.7338  VlLoss=1.0365  PCC=0.9246  DrugPCC=0.3512  AUROC=0.6474  RMSE=1.0181  R2=0.8535  109s
+[P2 29/30]  TrLoss=0.7313  VlLoss=1.0399  PCC=0.9242  DrugPCC=0.3540  AUROC=0.6534  RMSE=1.0197  R2=0.8530  109s
+[P2 30/30]  TrLoss=0.7347  VlLoss=1.0334  PCC=0.9248  DrugPCC=0.3546  AUROC=0.6544  RMSE=1.0165  R2=0.8539  109s
+
+Phase 2 complete.  best pooled val PCC = 0.9249 (epoch 26)  |  best val per-drug PCC = 0.3604 (epoch 11)
+Removed intermediate /kaggle/working/e8_cell_cold_seed202_randinit_p1_pooled.pt
+Removed intermediate /kaggle/working/e8_cell_cold_seed202_randinit_p1_drugpcc.pt
+
+══════════════════════════════════════════════════════════════════════
+  TEST EVALUATION - CELL_COLD | partial | selection: pooled
+══════════════════════════════════════════════════════════════════════
+Checkpoint loaded: /kaggle/working/e8_cell_cold_seed202_randinit_p2_pooled.pt
+
+=================================================================
+  CELL_COLD TEST SET - depth=partial, selection=pooled
+=================================================================
+  Pooled (global) PCC : 0.9382
+  Pooled Spearman     : 0.8918
+  RMSE                : 0.9154
+  R2                  : 0.8792
+  --- Per-drug (drugs with >=5 samples: 71) ---
+  Avg per-drug PCC    : 0.2292
+  Avg per-drug SCC    : 0.2143
+  Avg per-drug AUROC  : 0.5926  (valid drugs: 71)
+
+══════════════════════════════════════════════════════════════════════
+  TEST EVALUATION - CELL_COLD | partial | selection: drugpcc
+══════════════════════════════════════════════════════════════════════
+Checkpoint loaded: /kaggle/working/e8_cell_cold_seed202_randinit_p2_drugpcc.pt
+
+=================================================================
+  CELL_COLD TEST SET - depth=partial, selection=drugpcc
+=================================================================
+  Pooled (global) PCC : 0.9418
+  Pooled Spearman     : 0.8946
+  RMSE                : 0.8891
+  R2                  : 0.8860
+  --- Per-drug (drugs with >=5 samples: 71) ---
+  Avg per-drug PCC    : 0.2505
+  Avg per-drug SCC    : 0.2386
+  Avg per-drug AUROC  : 0.6101  (valid drugs: 71)
+
+Arm partial finished in 86.1 min.
+
+Saved e8_summary_cell_cold_seed202_randinit.json, e8_history_cell_cold_seed202_randinit.json, e8_full_results_cell_cold_seed202_randinit.json
+
+══════════════════════════════════════════════════════════════════════
+  9. E6 ARM REPORT - DEPTH = partial
+══════════════════════════════════════════════════════════════════════
+    arm     split  seed selection  phase2_epoch  pooled_PCC  avg_per_drug_PCC  avg_per_drug_SCC  avg_per_drug_AUROC   RMSE     R2  n_drugs
+partial cell_cold   202    pooled            26      0.9382            0.2292            0.2143              0.5926 0.9154 0.8792       71
+partial cell_cold   202   drugpcc            11      0.9418            0.2505            0.2386              0.6101 0.8891 0.8860       71
+
+Trainable parameters inside the backbone during phase 2: 42,596,356 of 80,936,879 (52.6%)
+Wall time: 86.1 min
+
+Saved e8_val_curves_cell_cold_seed202_randinit.png / .pdf
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('outputs' was unexpected)
+
+Failed validating 'additionalProperties' in markdown_cell:
+
+On instance['cells'][0]:
+{'cell_type': 'markdown',
+ 'id': 'd535b6d4',
+ 'metadata': {'papermill': {'duration': 0.004286,
+                            'end_time': '2026-12-23T11:21:42.237101+00:00',
+                            'exception': False,
+                            'start_time': '2026-12-23T11:21:42.232815+00:00',
+                            'status': 'completed'},
+              'tags': []},
+ 'outputs': ['...0 outputs...'],
+ 'source': '# '
+           '══════════════════════════════════════════════════════════════...'}
+[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('outputs' was unexpected)
+
+Failed validating 'additionalProperties' in markdown_cell:
+
+On instance['cells'][0]:
+{'cell_type': 'markdown',
+ 'id': 'd535b6d4',
+ 'metadata': {'papermill': {'duration': 0.004286,
+                            'end_time': '2026-12-23T11:21:42.237101+00:00',
+                            'exception': False,
+                            'start_time': '2026-12-23T11:21:42.232815+00:00',
+                            'status': 'completed'},
+              'tags': []},
+ 'outputs': ['...0 outputs...'],
+ 'source': '# '
+           '══════════════════════════════════════════════════════════════...'}
+[NbConvertApp] Writing 465743 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] ERROR | Notebook JSON is invalid: Additional properties are not allowed ('outputs' was unexpected)
+
+Failed validating 'additionalProperties' in markdown_cell:
+
+On instance['cells'][0]:
+{'cell_type': 'markdown',
+ 'id': 'd535b6d4',
+ 'metadata': {'papermill': {'duration': 0.004286,
+                            'end_time': '2026-12-23T11:21:42.237101+00:00',
+                            'exception': False,
+                            'start_time': '2026-12-23T11:21:42.232815+00:00',
+                            'status': 'completed'},
+              'tags': []},
+ 'outputs': ['...0 outputs...'],
+ 'source': '# '
+           '══════════════════════════════════════════════════════════════...'}
+[NbConvertApp] Support files will be in __results___files/
+[NbConvertApp] Making directory __results___files
+[NbConvertApp] Writing 710471 bytes to __results__.html
