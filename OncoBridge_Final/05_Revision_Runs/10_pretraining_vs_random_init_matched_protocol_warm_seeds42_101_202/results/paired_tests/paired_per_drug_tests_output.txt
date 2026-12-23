@@ -1,0 +1,26 @@
+           metric         arm  seed42  seed101  seed202   mean     sd
+  within-drug PCC  pretrained  0.4177   0.3691   0.3851 0.3906 0.0248
+  within-drug PCC random_init  0.2559   0.2719   0.3101 0.2793 0.0279
+within-drug AUROC  pretrained  0.6842   0.6521   0.6286 0.6550 0.0279
+within-drug AUROC random_init  0.6024   0.5939   0.6219 0.6061 0.0144
+           metric pretrained random_init  n_drugs  mean_difference  pretrained_better_on  wilcoxon_p
+  within-drug PCC    seed 42     seed 42       60           0.1618                    40      0.0018
+  within-drug PCC    seed 42    seed 101       60           0.1458                    41      0.0063
+  within-drug PCC    seed 42    seed 202       60           0.1076                    38      0.0234
+  within-drug PCC   seed 101     seed 42       60           0.1131                    38      0.0189
+  within-drug PCC   seed 101    seed 101       60           0.0972                    36      0.0304
+  within-drug PCC   seed 101    seed 202       60           0.0589                    35      0.2028
+  within-drug PCC   seed 202     seed 42       60           0.1292                    39      0.0058
+  within-drug PCC   seed 202    seed 101       60           0.1132                    37      0.0161
+  within-drug PCC   seed 202    seed 202       60           0.0750                    33      0.0918
+  within-drug PCC  seed mean   seed mean       60           0.1113                    39      0.0036
+within-drug AUROC    seed 42     seed 42       60           0.0818                    41      0.0002
+within-drug AUROC    seed 42    seed 101       60           0.0902                    40      0.0018
+within-drug AUROC    seed 42    seed 202       60           0.0622                    39      0.0012
+within-drug AUROC   seed 101     seed 42       60           0.0497                    35      0.0198
+within-drug AUROC   seed 101    seed 101       60           0.0582                    38      0.0286
+within-drug AUROC   seed 101    seed 202       60           0.0302                    33      0.1272
+within-drug AUROC   seed 202     seed 42       60           0.0262                    36      0.1548
+within-drug AUROC   seed 202    seed 101       60           0.0347                    31      0.1743
+within-drug AUROC   seed 202    seed 202       60           0.0067                    28      0.9304
+within-drug AUROC  seed mean   seed mean       60           0.0489                    39      0.0040
