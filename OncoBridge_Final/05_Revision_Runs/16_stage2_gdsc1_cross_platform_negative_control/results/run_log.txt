@@ -1,0 +1,241 @@
+/usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+  _validate(nbdict, ref, version, version_minor, relax_add_props)
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+--- /kaggle/input tree ---
+  /kaggle/input/notebooks/proutkarshalternate/oncobridge-e6-ft-depth-partial -> ['__huggingface_repos__.json', '__notebook__.ipynb', '__output__.json', '__results__.html', 'custom.css', 'e6_arm_summary_partial.csv'] ...
+  /kaggle/input/notebooks/proutkarshalternate/oncobridge-e6-ft-depth-partial/__results___files -> ['__results___9_1.png'] 
+  /kaggle/input/datasets/proutkarshtiwari/smiles2-training-data -> ['ccle_cnv_scaled.parquet', 'ccle_meth_scaled.parquet', 'ccle_mrna_scaled.parquet', 'ccle_mut_scaled.parquet', 'drug2idx.json', 'drug_canonical_smiles.csv'] ...
+  /kaggle/input/datasets/proutkarshtiwari/smiles2-training-data/__results___files -> ['__results___11_1.png', '__results___5_1.png'] 
+  /kaggle/input/datasets/proutkarshalternate/gdsc1-external-eval -> ['gdsc1_eval.parquet'] 
+S2  : /kaggle/input/datasets/proutkarshtiwari/smiles2-training-data
+G1  : /kaggle/input/datasets/proutkarshalternate/gdsc1-external-eval/gdsc1_eval.parquet
+CKPT: /kaggle/input/notebooks/proutkarshalternate/oncobridge-e6-ft-depth-partial/e6_partial_p2_drugpcc.pt
+
+======================================================================
+  1. LOAD
+======================================================================
+cell lines 388
+GDSC1 rows 4641 | cells 386 | drugs 36
+{True: 2693, False: 1948}
+
+======================================================================
+  2. MODEL
+======================================================================
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] [1mRobertaModel LOAD REPORT[0m from: DeepChem/ChemBERTa-77M-MLM
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.weight    | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.decoder.bias      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+
+[transformers] [1mRobertaModel LOAD REPORT[0m from: DeepChem/ChemBERTa-77M-MLM
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.decoder.weight    | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.decoder.bias      | UNEXPECTED | 
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+missing 0  unexpected 0
+
+======================================================================
+  3. DRUG EMBEDDINGS
+======================================================================
+36 drug embeddings
+
+======================================================================
+  4. CELL-LINE EMBEDDINGS
+======================================================================
+  4/388  3s
+  84/388  56s
+  164/388  110s
+  244/388  163s
+  324/388  217s
+done 259s
+
+======================================================================
+  5. PREDICT GDSC1
+======================================================================
+{
+ "tag": "all GDSC1 pairs",
+ "n_pairs": 4641,
+ "n_drugs_scored": 33,
+ "within_drug_pcc": 0.2725142664782674,
+ "within_drug_scc": 0.22635999126061973,
+ "within_drug_auroc": 0.6056137125967347,
+ "pooled_pcc": 0.9042798395661721,
+ "rmse": 1.2414279512959792,
+ "drugmean_baseline_pooled_pcc": 0.9077150610461885,
+ "drugmean_baseline_rmse": 1.1904099099354455
+}
+          drug   n       pcc       scc    auroc
+    VORINOSTAT 328  0.450217  0.389014 0.701740
+     FORETINIB 312  0.450842  0.308209 0.657339
+     OBATOCLAX 290  0.246673  0.191069 0.558098
+        AUY922 261  0.183425  0.130462 0.568350
+       AZD7762 258  0.407576  0.375621 0.649600
+   VINBLASTINE 257  0.240687  0.272842 0.649709
+    BMS-345541 237  0.120806  0.089775 0.549922
+   VINORELBINE 217  0.013218  0.018497 0.512317
+    NVP-BEZ235 215  0.091640  0.116608 0.570613
+     DOCETAXEL 207  0.108679  0.104914 0.569548
+      YK-4-279 199  0.273892  0.264431 0.623030
+   GEMCITABINE 173  0.166674  0.150451 0.589147
+         MIRIN 148  0.564449  0.341334 0.665997
+        YM-155 138  0.269215  0.266516 0.650074
+    CYTARABINE 134  0.373553  0.229297 0.578525
+      GDC-0941 123  0.206229  0.121461 0.569276
+    BORTEZOMIB 117  0.075093  0.067317 0.507013
+     CISPLATIN  97  0.296767  0.255852 0.616922
+  PEVONEDISTAT  93  0.168313  0.150965 0.554117
+   TALAZOPARIB  90  0.330299  0.188377 0.568395
+    ENTINOSTAT  83  0.366573  0.370912 0.678281
+    TRAMETINIB  83  0.163336  0.155640 0.565621
+5-FLUOROURACIL  72  0.468800  0.288700 0.584877
+    BMS-536924  72  0.463336  0.174545 0.601080
+    NAVITOCLAX  71  0.595184  0.587156 0.746032
+    PACLITAXEL  71 -0.033994 -0.008082 0.521429
+ NUTLIN-3A (-)  47  0.376307  0.346554 0.666667
+     SORAFENIB  44  0.224869  0.158844 0.545455
+     I-BET-762  41  0.384975  0.404181 0.723810
+       MK-2206  36  0.442278  0.247619 0.564815
+     ALISERTIB  36  0.396537  0.358044 0.694444
+        VX-11E  30  0.310336  0.416685 0.715556
+     DASATINIB  26 -0.203813 -0.063932 0.467456
+{
+ "tag": "cell-line/drug pairs absent from GDSC2",
+ "n_pairs": 1948,
+ "n_drugs_scored": 27,
+ "within_drug_pcc": 0.06738475285930039,
+ "within_drug_scc": 0.0651955249663528,
+ "within_drug_auroc": 0.5286474939486707,
+ "pooled_pcc": 0.8996634982133103,
+ "rmse": 1.2609046211973394,
+ "drugmean_baseline_pooled_pcc": 0.9162194740126094,
+ "drugmean_baseline_rmse": 1.1273337109724733
+}
+          drug   n       pcc       scc    auroc
+    BMS-345541 170  0.084460 -0.069637 0.396125
+        AUY922 159  0.118558  0.075696 0.529747
+    NVP-BEZ235 148  0.045133  0.080396 0.503470
+   VINBLASTINE 118  0.068195  0.085966 0.573973
+     OBATOCLAX 111  0.226851  0.190593 0.572078
+      YK-4-279 108  0.089154  0.122286 0.598765
+   VINORELBINE 104  0.096387  0.101440 0.555473
+    VORINOSTAT  88  0.323420  0.322373 0.619318
+    CYTARABINE  85  0.040738  0.040707 0.494463
+   GEMCITABINE  81 -0.018103  0.052642 0.532927
+     DOCETAXEL  75  0.053895  0.039716 0.524182
+    TRAMETINIB  65  0.064559  0.085446 0.547348
+     CISPLATIN  61  0.328809  0.121893 0.567742
+      GDC-0941  60 -0.028525 -0.094860 0.496667
+5-FLUOROURACIL  51  0.119468 -0.043077 0.430769
+         MIRIN  47  0.139881  0.109968 0.501812
+   TALAZOPARIB  44  0.008020  0.136152 0.642562
+       AZD7762  39  0.241497  0.229960 0.592105
+    PACLITAXEL  39 -0.148711 -0.048785 0.373684
+     FORETINIB  36  0.067500 -0.015959 0.469136
+ NUTLIN-3A (-)  24  0.205461  0.237391 0.680556
+    BMS-536924  24  0.018019 -0.021739 0.506944
+     DASATINIB  23 -0.244258 -0.103755 0.409091
+       MK-2206  23 -0.087010 -0.173913 0.409091
+     I-BET-762  22 -0.061133 -0.086392 0.553719
+  PEVONEDISTAT  22 -0.218614 -0.151892 0.446281
+    ENTINOSTAT  21  0.285736  0.537662 0.745455
+{
+ "tag": "absent pairs on cell-cold test cell lines",
+ "n_pairs": 390,
+ "n_drugs_scored": 6,
+ "within_drug_pcc": -0.1245897756580278,
+ "within_drug_scc": -0.11458658278618417,
+ "within_drug_auroc": 0.40830808080808084,
+ "pooled_pcc": 0.8923896957505562,
+ "rmse": 1.2810668385864115,
+ "drugmean_baseline_pooled_pcc": 0.9100030167475781,
+ "drugmean_baseline_rmse": 1.1442623111287011
+}
+       drug  n       pcc       scc    auroc
+ BMS-345541 39 -0.007825 -0.044130 0.402632
+ NVP-BEZ235 37 -0.089804 -0.049075 0.447368
+     AUY922 31 -0.254545 -0.256452 0.458333
+VINBLASTINE 23  0.059575  0.078063 0.583333
+VINORELBINE 21 -0.148175 -0.089610 0.318182
+ CYTARABINE 20 -0.306765 -0.326316 0.240000
+
+======================================================================
+  6. EXPERIMENT-VS-EXPERIMENT CEILING
+======================================================================
+          drug   n       pcc    auroc
+     FORETINIB 276  0.526579 0.733039
+    VORINOSTAT 240  0.569168 0.751806
+       AZD7762 219  0.546991 0.721935
+     OBATOCLAX 179  0.357423 0.659925
+   VINBLASTINE 139  0.365992 0.710766
+     DOCETAXEL 132  0.122949 0.465335
+        YM-155 122  0.307888 0.629669
+   VINORELBINE 113  0.006332 0.463346
+    BORTEZOMIB 102  0.345476 0.666282
+        AUY922 102  0.269719 0.604767
+         MIRIN 101  0.540848 0.659216
+   GEMCITABINE  92  0.262702 0.614367
+      YK-4-279  91  0.549505 0.811111
+  PEVONEDISTAT  71  0.393595 0.757937
+    BMS-345541  67 -0.089412 0.422460
+    NVP-BEZ235  67  0.169750 0.580214
+      GDC-0941  63  0.464589 0.619960
+    ENTINOSTAT  62  0.393684 0.756504
+    NAVITOCLAX  54  0.741404 0.839506
+    CYTARABINE  49  0.539788 0.673333
+    BMS-536924  48  0.650454 0.626736
+   TALAZOPARIB  46  0.469164 0.610586
+     CISPLATIN  36  0.291499 0.515432
+    PACLITAXEL  32  0.269796 0.621094
+     SORAFENIB  31  0.022551 0.495833
+ NUTLIN-3A (-)  23  0.460464 0.651515
+5-FLUOROURACIL  21  0.784751 0.981818
+        VX-11E  21  0.597399 0.790909
+{
+ "n_shared_pairs": 2693,
+ "n_drugs": 28,
+ "within_drug_pcc": 0.3903945702331467,
+ "within_drug_auroc": 0.6584071920984202,
+ "pooled_pcc": 0.9097318640741651
+}
+
+DONE
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 171996 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 505338 bytes to __results__.html

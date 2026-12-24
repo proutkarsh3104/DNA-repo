@@ -1,0 +1,93 @@
+{
+ "tag": "ccle_qmap",
+ "per_drug": {
+  "CISPLATIN": {
+   "n": 386,
+   "n_resp": 297,
+   "auroc": 0.483183898914236,
+   "p": 0.6305953599334583,
+   "mean_pred_resp": 1.3772639036178589,
+   "mean_pred_nonresp": 1.3533865213394165
+  },
+  "DOCETAXEL": {
+   "n": 114,
+   "n_resp": 70,
+   "auroc": 0.5422077922077922,
+   "p": 0.4509901923131071,
+   "mean_pred_resp": -4.895454406738281,
+   "mean_pred_nonresp": -4.864499568939209
+  },
+  "EPIRUBICIN": {
+   "n": 35,
+   "n_resp": 29,
+   "auroc": 0.5747126436781609,
+   "p": 0.5933093471992902,
+   "mean_pred_resp": -1.4069420099258423,
+   "mean_pred_nonresp": -1.3239915370941162
+  },
+  "GEMCITABINE": {
+   "n": 214,
+   "n_resp": 105,
+   "auroc": 0.4850152905198777,
+   "p": 0.7057099223654264,
+   "mean_pred_resp": -2.884984254837036,
+   "mean_pred_nonresp": -2.9820704460144043
+  },
+  "PACLITAXEL": {
+   "n": 209,
+   "n_resp": 147,
+   "auroc": 0.5264428351985955,
+   "p": 0.5470402837750764,
+   "mean_pred_resp": -4.580491065979004,
+   "mean_pred_nonresp": -4.541327953338623
+  },
+  "SORAFENIB": {
+   "n": 20,
+   "n_resp": 3,
+   "auroc": 0.27450980392156865,
+   "p": 0.2578947368421053,
+   "mean_pred_resp": 1.7902374267578125,
+   "mean_pred_nonresp": 1.6415586471557617
+  },
+  "VINORELBINE": {
+   "n": 28,
+   "n_resp": 20,
+   "auroc": 0.5625,
+   "p": 0.6357719575110881,
+   "mean_pred_resp": -4.759779930114746,
+   "mean_pred_nonresp": -4.713137626647949
+  }
+ },
+ "subsets": {
+  "all": {
+   "n_pairs": 1059,
+   "n_drugs": 7,
+   "mean_drug_auroc": 0.4926531806343187,
+   "weighted": 0.5004926805442452
+  },
+  "stage1_unseen_patients": {
+   "n_pairs": 406,
+   "n_drugs": 4,
+   "mean_drug_auroc": 0.5151848669826026,
+   "weighted": 0.504035805391048
+  },
+  "stage1_test_only": {
+   "n_pairs": 129,
+   "n_drugs": 3,
+   "mean_drug_auroc": 0.5336640211640211,
+   "weighted": 0.5527652464494569
+  },
+  "stage1_train_patients": {
+   "n_pairs": 653,
+   "n_drugs": 6,
+   "mean_drug_auroc": 0.5433896481331484,
+   "weighted": 0.5074243576603263
+  }
+ },
+ "mean_drug_auroc": 0.4926531806343187,
+ "weighted_drug_auroc": 0.5004926805442452,
+ "n_drugs": 7,
+ "null_weighted_mean": 0.5000630445556095,
+ "null_weighted_sd": 0.02054589683067887,
+ "perm_p": 0.49725137431284355
+}
