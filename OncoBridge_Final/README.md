@@ -60,3 +60,8 @@ Experiments run for the BSPC major revision, one numbered folder per run, each w
 | `09_stage2_matched_protocol_warm_cellcold_drugcold_three_seeds/` | The Stage 2 results the manuscript reports: the partial fine-tuning recipe on one protocol across warm, cell-cold and drug-cold splits at three seeds each, plus a frozen-encoder cell-cold arm |
 | `10_pretraining_vs_random_init_matched_protocol_warm_seeds42_101_202/` | Matched rerun of the pretrained vs random-init control (supersedes run 01): the random-init warm arm at three seeds, compared with the three pretrained warm seeds under the paper's Stage 2 protocol |
 | `11_pretraining_vs_random_init_cellcold_negative_control_seeds42_101_202/` | Negative control, archived and not reported: the random-init arm on the cell-cold split at three seeds against run 09's pretrained cell-cold runs; no pretraining benefit on unseen cell lines |
+| `12_stage1_external_validation_cptac3_four_cohort_orderings/` | Stage 1 external validation on 1,344 CPTAC-3 tumours (reported), mean over four cohort orderings, with the harmonisation specified |
+| `13_stage1_tcga_processing_control_717_patients/` | Processing-route control: 717 TCGA patients re-derived through the external route (reported) |
+| `14_stage1_matched_pipeline_control_440_patients/` | The same 440 patients through the original and the external route (reported) |
+| `15_stage2_clinical_response_negative_control_tcga_patients/` | Negative control, archived and not reported: Stage 2 against TCGA clinical response, at chance |
+| `16_stage2_gdsc1_cross_platform_negative_control/` | Negative control, archived and not reported: GDSC1 cross-platform prediction |

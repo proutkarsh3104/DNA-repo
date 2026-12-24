@@ -1,0 +1,45 @@
+{
+ "all": {
+  "tag": "all GDSC1 pairs",
+  "n_pairs": 4641,
+  "n_drugs_scored": 33,
+  "within_drug_pcc": 0.2725142664782674,
+  "within_drug_scc": 0.22635999126061973,
+  "within_drug_auroc": 0.6056137125967347,
+  "pooled_pcc": 0.9042798395661721,
+  "rmse": 1.2414279512959792,
+  "drugmean_baseline_pooled_pcc": 0.9077150610461885,
+  "drugmean_baseline_rmse": 1.1904099099354455
+ },
+ "pair_unseen": {
+  "tag": "cell-line/drug pairs absent from GDSC2",
+  "n_pairs": 1948,
+  "n_drugs_scored": 27,
+  "within_drug_pcc": 0.06738475285930039,
+  "within_drug_scc": 0.0651955249663528,
+  "within_drug_auroc": 0.5286474939486707,
+  "pooled_pcc": 0.8996634982133103,
+  "rmse": 1.2609046211973394,
+  "drugmean_baseline_pooled_pcc": 0.9162194740126094,
+  "drugmean_baseline_rmse": 1.1273337109724733
+ },
+ "pair_unseen_cellcold": {
+  "tag": "absent pairs on cell-cold test cell lines",
+  "n_pairs": 390,
+  "n_drugs_scored": 6,
+  "within_drug_pcc": -0.1245897756580278,
+  "within_drug_scc": -0.11458658278618417,
+  "within_drug_auroc": 0.40830808080808084,
+  "pooled_pcc": 0.8923896957505562,
+  "rmse": 1.2810668385864115,
+  "drugmean_baseline_pooled_pcc": 0.9100030167475781,
+  "drugmean_baseline_rmse": 1.1442623111287011
+ },
+ "experiment_ceiling": {
+  "n_shared_pairs": 2693,
+  "n_drugs": 28,
+  "within_drug_pcc": 0.3903945702331467,
+  "within_drug_auroc": 0.6584071920984202,
+  "pooled_pcc": 0.9097318640741651
+ }
+}

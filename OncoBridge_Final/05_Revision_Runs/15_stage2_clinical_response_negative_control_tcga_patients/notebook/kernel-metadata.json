@@ -1,0 +1,24 @@
+{
+  "id": "proutkarshalternate/oncobridge-clinical-extval",
+  "id_no": 154530978,
+  "title": "oncobridge-clinical-extval",
+  "code_file": "oncobridge-clinical-extval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "proutkarshtiwari/smiles2-training-data",
+    "proutkarshalternate/tcga-clinical-drug-response-extval"
+  ],
+  "kernel_sources": [
+    "proutkarshalternate/oncobridge-e6-ft-depth-partial"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

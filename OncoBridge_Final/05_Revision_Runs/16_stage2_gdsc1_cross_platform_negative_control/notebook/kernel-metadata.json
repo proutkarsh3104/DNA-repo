@@ -1,0 +1,24 @@
+{
+  "id": "proutkarshalternate/oncobridge-gdsc1-extval",
+  "id_no": 154532009,
+  "title": "oncobridge-gdsc1-extval",
+  "code_file": "oncobridge-gdsc1-extval.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [],
+  "dataset_sources": [
+    "proutkarshalternate/gdsc1-external-eval",
+    "proutkarshtiwari/smiles2-training-data"
+  ],
+  "kernel_sources": [
+    "proutkarshalternate/oncobridge-e6-ft-depth-partial"
+  ],
+  "competition_sources": [],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}

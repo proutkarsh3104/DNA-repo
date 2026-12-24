@@ -1,0 +1,17 @@
+{
+ "n": 440,
+ "original_22way": 0.9977272727272727,
+ "original_restricted": 0.9977272727272727,
+ "external_22way": 0.8681818181818182,
+ "external_restricted": 0.95,
+ "classes_present": [
+  "head & neck squamous cell carcinoma",
+  "kidney clear cell carcinoma",
+  "kidney papillary cell carcinoma",
+  "lung adenocarcinoma",
+  "lung squamous cell carcinoma",
+  "pancreatic adenocarcinoma",
+  "stomach adenocarcinoma",
+  "uterine corpus endometrioid carcinoma"
+ ]
+}
